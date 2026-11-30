@@ -3,7 +3,7 @@
   "info": {
     "title": "Junction API",
     "description": "https://docs.junction.com/",
-    "version": "0.5.110"
+    "version": "0.5.112"
   },
   "paths": {
     "/v2/link/bulk_op": {
@@ -10643,6 +10643,203 @@
         "x-fern-sdk-method-name": "get_version_history"
       }
     },
+    "/v3/testkit_fulfillment": {
+      "get": {
+        "tags": [
+          "testkit_fulfillment"
+        ],
+        "summary": "List Testkit Fulfillments",
+        "operationId": "list_testkit_fulfillments_v3_testkit_fulfillment_get",
+        "parameters": [
+          {
+            "name": "next_cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The cursor for fetching the next page, or `null` to fetch the first page.",
+              "title": "Next Cursor"
+            },
+            "description": "The cursor for fetching the next page, or `null` to fetch the first page."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListTestkitFulfillmentsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid cursor"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": "testkit_fulfillment",
+        "x-fern-sdk-method-name": "get_many"
+      }
+    },
+    "/v3/testkit_fulfillment/{testkit_fulfillment_id}/order": {
+      "get": {
+        "tags": [
+          "testkit_fulfillment"
+        ],
+        "summary": "List Testkit Fulfillment Orders",
+        "operationId": "list_testkit_fulfillment_orders_v3_testkit_fulfillment__testkit_fulfillment_id__order_get",
+        "parameters": [
+          {
+            "name": "testkit_fulfillment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Testkit Fulfillment Id"
+            }
+          },
+          {
+            "name": "next_cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The cursor for fetching the next page, or `null` to fetch the first page.",
+              "title": "Next Cursor"
+            },
+            "description": "The cursor for fetching the next page, or `null` to fetch the first page."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListTestkitFulfillmentOrdersResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid cursor"
+          },
+          "404": {
+            "description": "Test kit fulfillment not found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": "testkit_fulfillment",
+        "x-fern-sdk-method-name": "get_orders"
+      }
+    },
+    "/v3/testkit_fulfillment/{testkit_fulfillment_id}": {
+      "get": {
+        "tags": [
+          "testkit_fulfillment"
+        ],
+        "summary": "Get Testkit Fulfillment",
+        "operationId": "get_testkit_fulfillment_v3_testkit_fulfillment__testkit_fulfillment_id__get",
+        "parameters": [
+          {
+            "name": "testkit_fulfillment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Testkit Fulfillment Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientFacingTestkitFulfillment"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Test kit fulfillment not found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": "testkit_fulfillment",
+        "x-fern-sdk-method-name": "get"
+      }
+    },
     "/v3/lab_test_promotion": {
       "get": {
         "tags": [
@@ -11288,7 +11485,7 @@
           "lab_tests"
         ],
         "summary": "Get Lab Test Collection Instructions",
-        "description": "Get the tube count for an at-home phlebotomy lab test.\n\nRequires enable_approxdraw_labcorp for Labcorp and enable_approxdraw for\nother labs. Labcorp reuses a saved count or refreshes it with an eligible\naccount. Other labs may also generate and store a collection-instructions PDF.",
+        "description": "Get the tube count for an at-home phlebotomy lab test.\n\nLabcorp reuses a saved count or refreshes it with an eligible\naccount. Other labs may also generate and store a collection-instructions PDF.",
         "operationId": "get_lab_test_collection_instructions_v3_lab_test__lab_test_id__collection_instructions_get",
         "parameters": [
           {
@@ -12318,10 +12515,10 @@
                   "$ref": "#/components/schemas/ClientFacingAppointment"
                 },
                 "example": {
-                  "id": "57009381-a671-4129-8dc1-e9e6024db7f4",
-                  "user_id": "82f3b79b-e820-4302-ad25-d300a66fed11",
-                  "order_id": "ddf1788b-c30e-487c-a716-b38e5e94a0db",
-                  "order_transaction_id": "e647f475-d935-437f-9e6d-4df603709f3a",
+                  "id": "35ee6238-a2eb-45b2-b478-6b5245da188f",
+                  "user_id": "f0f2fb03-0897-47c5-9c95-1e63bd9e5132",
+                  "order_id": "2a9759b5-a234-4cfe-8313-95c708e700e9",
+                  "order_transaction_id": "ac5ebc1d-de83-413b-8029-8bc97b67dab0",
                   "address": {
                     "first_line": "123 Main St.",
                     "second_line": "Apt. 208",
@@ -12551,7 +12748,7 @@
           "order"
         ],
         "summary": "Get Phlebotomy Appointment Cancellation Reasons",
-        "description": "Get the list of reasons for cancelling an at-home phlebotomy appointment.",
+        "description": "Get the list of reasons for cancelling an at-home phlebotomy appointment booked with GetLabs.\n\nUse the order's cancellation reasons instead, which are the ones its appointment accepts.",
         "operationId": "get_phlebotomy_appointment_cancellation_reasons_v3_order_phlebotomy_appointment_cancellation_reasons_get",
         "responses": {
           "200": {
@@ -12569,8 +12766,77 @@
             }
           }
         },
+        "deprecated": true,
         "x-fern-sdk-group-name": "lab_tests",
         "x-fern-sdk-method-name": "get_phlebotomy_appointment_cancellation_reason"
+      }
+    },
+    "/v3/order/{order_id}/phlebotomy/appointment/cancellation_reason": {
+      "get": {
+        "tags": [
+          "order"
+        ],
+        "summary": "Get Order Phlebotomy Appointment Cancellation Reasons",
+        "description": "Get the reasons accepted when cancelling the order's at-home phlebotomy appointment.",
+        "operationId": "get_order_phlebotomy_appointment_cancellation_reasons_v3_order__order_id__phlebotomy_appointment_cancellation_reason_get",
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Your Order ID.",
+              "title": "Order Id"
+            },
+            "description": "Your Order ID."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetOrderPhlebotomyAppointmentCancellationReasonsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderStateIncompatibleResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientPhoneNumberNotFoundResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "x-fern-sdk-group-name": "lab_tests",
+        "x-fern-sdk-method-name": "get_phlebotomy_cancellation_reasons"
       }
     },
     "/v3/order/{order_id}/phlebotomy/appointment": {
@@ -24257,7 +24523,8 @@
       "AppointmentEventCancellationReason": {
         "type": "string",
         "enum": [
-          "site_closed"
+          "site_closed",
+          "specimen_not_collected"
         ],
         "title": "AppointmentEventCancellationReason",
         "description": "ℹ️ This enum is non-exhaustive."
@@ -24339,6 +24606,7 @@
         "enum": [
           "getlabs",
           "phlebfinders",
+          "travalab",
           "quest",
           "sonora_quest",
           "labcorp",
@@ -26379,19 +26647,19 @@
           ],
           "external_id": "ext-123",
           "iana_timezone": "America/New_York",
-          "id": "ba90d312-c2fe-4018-a2e2-46a62335e5bb",
+          "id": "121bfbcd-6d96-482b-9e3e-e8f57ca0cf54",
           "location": {
             "lat": 37.7749295,
             "lng": -122.4194155
           },
-          "order_id": "73ad481a-f9df-4c47-9517-be6567592535",
-          "order_transaction_id": "30b146fb-4664-49ce-b928-47e1abeba07e",
+          "order_id": "66832201-b90e-4896-a713-d30b2b4b497f",
+          "order_transaction_id": "e3e17127-51cc-4d91-b12e-f82c9a4e5cfc",
           "provider": "getlabs",
           "provider_id": "123",
           "start_at": "2022-01-01T00:00:00",
           "status": "confirmed",
           "type": "phlebotomy",
-          "user_id": "8b9208c7-5020-49eb-9dfd-35f32b01f823"
+          "user_id": "da41d71e-4acc-4e75-aedd-caaa087b879f"
         }
       },
       "ClientFacingAppointmentCancellationReason": {
@@ -26418,7 +26686,7 @@
         ],
         "title": "ClientFacingAppointmentCancellationReason",
         "example": {
-          "id": "7f4075ec-f88e-4fd9-acff-b272eeb6c66a",
+          "id": "2ab240c8-2479-4a27-be77-876476d95779",
           "is_refundable": true,
           "name": "I'm feeling sick"
         }
@@ -26505,9 +26773,9 @@
         "title": "ClientFacingAtHomePhlebotomyOrder",
         "description": "Schema for a at-home-phlebotomy test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "995df1a1-2d5f-41eb-aa04-1fabbf15e3cc",
+          "appointment_id": "4ab56d3b-a5d7-4f50-9a96-087bddb153f8",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "7342be82-21c8-4562-85c3-32f2d10b538b",
+          "id": "046dd777-a3f0-42d0-b166-7a5ff80cf7df",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -26764,7 +27032,7 @@
         "example": {
           "diastolic": 75,
           "systolic": 125,
-          "timestamp": "2026-11-29T18:09:54+00:00",
+          "timestamp": "2026-11-30T12:34:51+00:00",
           "unit": "mmHg"
         }
       },
@@ -27966,12 +28234,12 @@
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
           "interpretation": "normal",
-          "order_id": "a883047e-5909-4349-abe8-2bd8e084fd6a",
+          "order_id": "c5b79469-6c6e-4ee5-84e5-95a97d57f42f",
           "sample_id": "123456789",
           "status": "final",
-          "team_id": "46d9982f-d9d0-4df5-a0ef-6dc00c9f4ea0",
+          "team_id": "fd9e9bae-0334-4d6c-9b13-4ee9bb539a74",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "34d3a1c0-fc66-4415-b226-28552ace8d51"
+          "user_id": "ed7a5907-26d4-45e0-b65f-e6a035055c11"
         }
       },
       "ClientFacingDaylightExposureSample": {
@@ -31484,7 +31752,7 @@
         ],
         "title": "ClientFacingMindfulnessMinutesTimeseries",
         "example": {
-          "end": "2026-11-29T18:14:54.719968+00:00",
+          "end": "2026-11-30T12:39:51.538074+00:00",
           "start": "2023-02-13T14:57:24+00:00",
           "unit": "min",
           "value": 42
@@ -31627,7 +31895,7 @@
         "description": "Schema for an on-site collection order in the client facing API.\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "909866c6-d638-4557-9dd5-fc07772d1d22",
+          "id": "1d22b702-d197-48fa-9e3b-4dc65d5a43e2",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -31658,10 +31926,17 @@
       "ClientFacingOrder": {
         "properties": {
           "user_id": {
-            "type": "string",
-            "format": "uuid",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "User Id",
-            "description": "User id returned by Junction create user request. This id should be stored in your database against the user and used for all interactions with the Junction API."
+            "description": "Junction user ID. Null for orders awaiting user assignment."
           },
           "id": {
             "type": "string",
@@ -32035,8 +32310,8 @@
             }
           ],
           "has_abn": false,
-          "health_insurace_id": "6ce783bc-f5c6-4a94-bb76-d316280fb51c",
-          "id": "ee7786ca-8382-42f8-ac8f-849296fad924",
+          "health_insurace_id": "2ef878cb-293f-402e-94f9-20511a1cfedf",
+          "id": "3b57a307-71a3-40b9-a243-c8190db789b0",
           "lab_test": {
             "description": "Cholesterol test",
             "method": "testkit",
@@ -32089,9 +32364,9 @@
           "requisition_form_url": "https://www.example.com",
           "sample_id": "123456789",
           "status": "collecting_sample",
-          "team_id": "191c77c0-3f3e-476c-b841-9f74d895d57b",
+          "team_id": "0da1e025-53a8-4940-9090-236a7c0a41be",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "40f27a0f-2ca3-4a31-97ec-54d5c47db47f"
+          "user_id": "1fedc3f2-ca30-426a-a1f7-374ff6c82a83"
         }
       },
       "ClientFacingOrderEvent": {
@@ -33193,7 +33468,7 @@
         "title": "ClientFacingShipment",
         "description": "Schema for a Shipment in the client facing API.\n\nTo be used as part of a ClientFacingTestkitOrder.",
         "example": {
-          "id": "48c3b9ea-b70f-440e-82b2-78976dbbdf65",
+          "id": "8b39fa96-78d0-42cc-ac5a-617e628c1baf",
           "inbound_courier": "usps",
           "inbound_tracking_number": "<inbound_tracking_number>",
           "inbound_tracking_url": "<inbound_tracking_url>",
@@ -33999,97 +34274,97 @@
           "heartrate": [
             {
               "id": 0,
-              "timestamp": "2026-11-29T18:09:58.199467+00:00",
+              "timestamp": "2026-11-30T12:34:55.249220+00:00",
               "unit": "bpm",
-              "value": 0
+              "value": 161
             },
             {
               "id": 1,
-              "timestamp": "2026-11-29T18:10:28.199486+00:00",
+              "timestamp": "2026-11-30T12:35:25.249239+00:00",
               "unit": "bpm",
-              "value": 106
+              "value": 155
             },
             {
               "id": 2,
-              "timestamp": "2026-11-29T18:10:58.199505+00:00",
+              "timestamp": "2026-11-30T12:35:55.249256+00:00",
               "unit": "bpm",
-              "value": 66
+              "value": 63
             },
             {
               "id": 3,
-              "timestamp": "2026-11-29T18:11:28.199540+00:00",
+              "timestamp": "2026-11-30T12:36:25.249272+00:00",
               "unit": "bpm",
-              "value": 178
+              "value": 81
             },
             {
               "id": 4,
-              "timestamp": "2026-11-29T18:11:58.199559+00:00",
+              "timestamp": "2026-11-30T12:36:55.249289+00:00",
               "unit": "bpm",
-              "value": 110
+              "value": 123
             }
           ],
           "hrv": [
             {
               "id": 0,
-              "timestamp": "2026-11-29T18:09:58.199182+00:00",
+              "timestamp": "2026-11-30T12:34:55.248939+00:00",
               "unit": "rmssd",
-              "value": 28
+              "value": 69
             },
             {
               "id": 1,
-              "timestamp": "2026-11-29T18:10:28.199340+00:00",
+              "timestamp": "2026-11-30T12:35:25.249092+00:00",
               "unit": "rmssd",
-              "value": 61
+              "value": 58
             },
             {
               "id": 2,
-              "timestamp": "2026-11-29T18:10:58.199387+00:00",
+              "timestamp": "2026-11-30T12:35:55.249136+00:00",
               "unit": "rmssd",
-              "value": 60
+              "value": 58
             },
             {
               "id": 3,
-              "timestamp": "2026-11-29T18:11:28.199425+00:00",
+              "timestamp": "2026-11-30T12:36:25.249175+00:00",
               "unit": "rmssd",
-              "value": 60
+              "value": 8
             },
             {
               "id": 4,
-              "timestamp": "2026-11-29T18:11:58.199446+00:00",
+              "timestamp": "2026-11-30T12:36:55.249200+00:00",
               "unit": "rmssd",
-              "value": 28
+              "value": 70
             }
           ],
           "respiratory_rate": [
             {
               "id": 0,
-              "timestamp": "2026-11-29T18:09:58.199576+00:00",
+              "timestamp": "2026-11-30T12:34:55.249306+00:00",
               "unit": "bpm",
-              "value": 15
+              "value": 21
             },
             {
               "id": 1,
-              "timestamp": "2026-11-29T18:10:28.199592+00:00",
+              "timestamp": "2026-11-30T12:35:25.249326+00:00",
               "unit": "bpm",
-              "value": 18
+              "value": 23
             },
             {
               "id": 2,
-              "timestamp": "2026-11-29T18:10:58.199608+00:00",
+              "timestamp": "2026-11-30T12:35:55.249343+00:00",
               "unit": "bpm",
-              "value": 12
+              "value": 21
             },
             {
               "id": 3,
-              "timestamp": "2026-11-29T18:11:28.199640+00:00",
+              "timestamp": "2026-11-30T12:36:25.249387+00:00",
               "unit": "bpm",
-              "value": 28
+              "value": 10
             },
             {
               "id": 4,
-              "timestamp": "2026-11-29T18:11:58.199656+00:00",
+              "timestamp": "2026-11-30T12:36:55.249402+00:00",
               "unit": "bpm",
-              "value": 30
+              "value": 12
             }
           ]
         }
@@ -35102,6 +35377,270 @@
         ],
         "title": "ClientFacingTestKitOrderDetails"
       },
+      "ClientFacingTestkitFulfillment": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TestkitFulfillmentStatus",
+            "description": "ℹ️ This enum is non-exhaustive."
+          },
+          "submission_status": {
+            "$ref": "#/components/schemas/TestkitFulfillmentSubmissionStatus",
+            "description": "ℹ️ This enum is non-exhaustive."
+          },
+          "shipping_details": {
+            "$ref": "#/components/schemas/ShippingAddressWithValidation"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ClientFacingTestkitFulfillmentItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "delivered_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivered At"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "shipments": {
+            "items": {
+              "$ref": "#/components/schemas/ClientFacingTestkitFulfillmentShipment"
+            },
+            "type": "array",
+            "title": "Shipments"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "submission_status",
+          "shipping_details",
+          "items",
+          "delivered_at",
+          "created_at",
+          "updated_at",
+          "shipments"
+        ],
+        "title": "ClientFacingTestkitFulfillment"
+      },
+      "ClientFacingTestkitFulfillmentItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "lab_test_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Lab Test Id"
+          },
+          "quantity": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "title": "Quantity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "lab_test_id",
+          "quantity"
+        ],
+        "title": "ClientFacingTestkitFulfillmentItem"
+      },
+      "ClientFacingTestkitFulfillmentParcel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TestkitFulfillmentDeliveryStatus",
+            "description": "ℹ️ This enum is non-exhaustive."
+          },
+          "outbound_tracking_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outbound Tracking Number"
+          },
+          "outbound_tracking_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outbound Tracking Url"
+          },
+          "outbound_courier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outbound Courier"
+          },
+          "delivered_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivered At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "outbound_tracking_number",
+          "outbound_tracking_url",
+          "outbound_courier",
+          "delivered_at"
+        ],
+        "title": "ClientFacingTestkitFulfillmentParcel"
+      },
+      "ClientFacingTestkitFulfillmentShipment": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TestkitFulfillmentDeliveryStatus",
+            "description": "ℹ️ This enum is non-exhaustive."
+          },
+          "delivered_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivered At"
+          },
+          "parcels": {
+            "items": {
+              "$ref": "#/components/schemas/ClientFacingTestkitFulfillmentParcel"
+            },
+            "type": "array",
+            "title": "Parcels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "delivered_at",
+          "parcels"
+        ],
+        "title": "ClientFacingTestkitFulfillmentShipment"
+      },
+      "ClientFacingTestkitFulfillmentSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TestkitFulfillmentStatus",
+            "description": "ℹ️ This enum is non-exhaustive."
+          },
+          "submission_status": {
+            "$ref": "#/components/schemas/TestkitFulfillmentSubmissionStatus",
+            "description": "ℹ️ This enum is non-exhaustive."
+          },
+          "shipping_details": {
+            "$ref": "#/components/schemas/ShippingAddressWithValidation"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ClientFacingTestkitFulfillmentItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "delivered_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delivered At"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "submission_status",
+          "shipping_details",
+          "items",
+          "delivered_at",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ClientFacingTestkitFulfillmentSummary"
+      },
       "ClientFacingTestkitOrder": {
         "properties": {
           "id": {
@@ -35143,10 +35682,10 @@
         "description": "Schema for a testkit order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "a7100c47-1000-44b4-a634-9ca6002440db",
+          "id": "8c15645a-de16-4455-837b-879ca32f6612",
           "shipment": {
             "created_at": "2020-01-01T00:00:00.000Z",
-            "id": "826d2977-05b4-496f-8361-3d6868b38f9b",
+            "id": "d7476672-ef56-408d-a704-e8d32c56baa5",
             "inbound_courier": "usps",
             "inbound_tracking_number": "<inbound_tracking_number>",
             "inbound_tracking_url": "<inbound_tracking_url>",
@@ -35350,7 +35889,7 @@
           "client_user_id": "ZTEwZjNjMjctOTI2ZS00M2Vm",
           "connected_sources": [
             {
-              "created_on": "2026-11-29T18:09:54+00:00",
+              "created_on": "2026-11-30T12:34:50+00:00",
               "source": {
                 "logo": "logo_url",
                 "name": "Oura",
@@ -35358,16 +35897,16 @@
               }
             }
           ],
-          "created_on": "2026-11-29T18:09:54+00:00",
+          "created_on": "2026-11-30T12:34:50+00:00",
           "fallback_birth_date": {
             "source_slug": "manual",
-            "updated_at": "2026-11-29T18:09:54+00:00",
+            "updated_at": "2026-11-30T12:34:50+00:00",
             "value": "1989-09-12"
           },
           "fallback_time_zone": {
             "id": "Europe/London",
             "source_slug": "manual",
-            "updated_at": "2026-11-29T18:09:54+00:00"
+            "updated_at": "2026-11-30T12:34:50+00:00"
           },
           "team_id": "56bd81c9-6219-4000-a775-ae85526eba18",
           "user_id": "56bd81c9-6219-4000-a775-ae85526eba18"
@@ -35604,9 +36143,9 @@
         "title": "ClientFacingWalkInTestOrder",
         "description": "Schema for a walk-in test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "b06d1770-4dbd-4a70-ac6d-f44e86bff9fd",
+          "appointment_id": "5cb19f4d-8700-4632-8dd5-b9c6ca91bc5e",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "96919232-cd88-456d-8fa2-210cb61c793f",
+          "id": "6001745c-1187-4a43-aa1e-d15deb6d4318",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -38012,7 +38551,7 @@
               "third"
             ]
           },
-          "query_id": "48f2e4cb-a575-41cc-a470-fb26dad1a548",
+          "query_id": "2a7fa018-b617-49fb-a7e4-7b01ae2a9df2",
           "query_slug": "sleep-analysis-v1"
         }
       },
@@ -39910,6 +40449,14 @@
           "sms_reminders_enabled"
         ],
         "title": "GetOrderCommunicationSettingsResponse"
+      },
+      "GetOrderPhlebotomyAppointmentCancellationReasonsResponse": {
+        "items": {
+          "$ref": "#/components/schemas/ClientFacingAppointmentCancellationReason"
+        },
+        "type": "array",
+        "title": "GetOrderPhlebotomyAppointmentCancellationReasonsResponse",
+        "description": "The reasons accepted when cancelling the order's at-home phlebotomy appointment."
       },
       "GetOrderTransactionResponse": {
         "properties": {
@@ -41980,6 +42527,62 @@
           "link_token": "dGVzdCB0ZXN0IHRlc3Q=",
           "link_web_url": "https://link.tryvital.io/?token=dGVzdCB0ZXN0IHRlc3Q%3D&env=production&region=us"
         }
+      },
+      "ListTestkitFulfillmentOrdersResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ClientFacingOrder"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "next_cursor"
+        ],
+        "title": "ListTestkitFulfillmentOrdersResponse"
+      },
+      "ListTestkitFulfillmentsResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ClientFacingTestkitFulfillmentSummary"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "next_cursor"
+        ],
+        "title": "ListTestkitFulfillmentsResponse"
       },
       "ListUnmatchedResultResponse": {
         "properties": {
@@ -48907,6 +49510,45 @@
         ],
         "title": "TemperatureTimeseriesExpr"
       },
+      "TestkitFulfillmentDeliveryStatus": {
+        "type": "string",
+        "enum": [
+          "pre_transit",
+          "transit_customer",
+          "out_for_delivery",
+          "problem_in_transit_customer",
+          "with_customer",
+          "failure_to_deliver_to_customer"
+        ],
+        "title": "TestkitFulfillmentDeliveryStatus",
+        "description": "ℹ️ This enum is non-exhaustive."
+      },
+      "TestkitFulfillmentStatus": {
+        "type": "string",
+        "enum": [
+          "ordered",
+          "transit_customer",
+          "out_for_delivery",
+          "problem_in_transit_customer",
+          "with_customer",
+          "failure_to_deliver_to_customer",
+          "cancellation_pending",
+          "cancelled"
+        ],
+        "title": "TestkitFulfillmentStatus",
+        "description": "ℹ️ This enum is non-exhaustive."
+      },
+      "TestkitFulfillmentSubmissionStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "accepted",
+          "failed",
+          "cancelled"
+        ],
+        "title": "TestkitFulfillmentSubmissionStatus",
+        "description": "ℹ️ This enum is non-exhaustive."
+      },
       "TimeSlot": {
         "properties": {
           "booking_key": {
@@ -52809,7 +53451,7 @@
               {
                 "data": [
                   {
-                    "end": "2026-11-29T18:14:54.719968+00:00",
+                    "end": "2026-11-30T12:39:51.538074+00:00",
                     "start": "2023-02-13T14:57:24+00:00",
                     "unit": "min",
                     "value": 42
@@ -54393,7 +55035,7 @@
                   {
                     "diastolic": 75,
                     "systolic": 125,
-                    "timestamp": "2026-11-29T18:09:54+00:00",
+                    "timestamp": "2026-11-30T12:34:51+00:00",
                     "unit": "mmHg"
                   }
                 ],
@@ -58550,13 +59192,27 @@
             "x-junction-exhaustive": true
           },
           "user_id": {
-            "type": "string",
-            "format": "uuid",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "User Id"
           },
           "client_user_id": {
-            "type": "string",
-            "format": "uuid",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Client User Id"
           },
           "team_id": {
@@ -58571,8 +59227,6 @@
         "type": "object",
         "required": [
           "event_type",
-          "user_id",
-          "client_user_id",
           "team_id",
           "data"
         ],
