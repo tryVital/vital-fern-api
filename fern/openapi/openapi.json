@@ -3,7 +3,7 @@
   "info": {
     "title": "Junction API",
     "description": "https://docs.junction.com/",
-    "version": "0.5.138"
+    "version": "0.5.141"
   },
   "paths": {
     "/v2/link/bulk_op": {
@@ -12515,10 +12515,10 @@
                   "$ref": "#/components/schemas/ClientFacingAppointment"
                 },
                 "example": {
-                  "id": "5fe32cb9-66e4-4744-9d07-b1762d80cb4c",
-                  "user_id": "60f65c0d-20c5-4aec-9dea-1e3d0da9691c",
-                  "order_id": "0d410d9b-3ef6-4e16-b7c4-94c3b31ebadb",
-                  "order_transaction_id": "0da440cf-eba0-4c2c-95cd-637e4a7f31c0",
+                  "id": "416d5a78-190e-4892-9605-77854eb7fb77",
+                  "user_id": "e76cb3b7-29c6-4bd8-b6da-f0b9a4430c9f",
+                  "order_id": "c4510705-5e3c-4d7b-a6ed-1f5964a5d7c8",
+                  "order_transaction_id": "18051190-226b-41cb-a4fc-9d2b5dd08673",
                   "address": {
                     "first_line": "123 Main St.",
                     "second_line": "Apt. 208",
@@ -25676,6 +25676,16 @@
             "type": "string",
             "const": "USD",
             "title": "Currency"
+          },
+          "payee": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CheckoutQuoteLinePayee"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -25689,10 +25699,41 @@
       "CheckoutQuoteLineItemCode": {
         "type": "string",
         "enum": [
-          "order"
+          "order",
+          "lab",
+          "phlebotomy",
+          "priority"
         ],
         "title": "CheckoutQuoteLineItemCode",
         "description": "ℹ️ This enum is non-exhaustive."
+      },
+      "CheckoutQuoteLinePayee": {
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/CheckoutQuotePayeeType",
+            "description": "ℹ️ This enum is non-exhaustive."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "name"
+        ],
+        "title": "CheckoutQuoteLinePayee"
+      },
+      "CheckoutQuotePayeeType": {
+        "type": "string",
+        "enum": [
+          "junction",
+          "customer",
+          "lab"
+        ],
+        "title": "CheckoutQuotePayeeType",
+        "description": "Who is paid a quote line's amount. ℹ️ This enum is non-exhaustive."
       },
       "CheckoutSPTRedemption": {
         "properties": {
@@ -26647,19 +26688,19 @@
           ],
           "external_id": "ext-123",
           "iana_timezone": "America/New_York",
-          "id": "6b4cafa8-a843-4814-87d0-ef3a2e3515bb",
+          "id": "36bebb1a-9166-4787-8d2d-2bf091384421",
           "location": {
             "lat": 37.7749295,
             "lng": -122.4194155
           },
-          "order_id": "986d20c9-1155-4264-96d8-bbcd7a745b11",
-          "order_transaction_id": "40cc0355-bc3c-4ff4-ad4d-0cc9da3c1d98",
+          "order_id": "cec43637-bc99-4bc1-a643-71e3f03399d5",
+          "order_transaction_id": "7f98ef46-faf1-4c22-ac74-0de9079887d0",
           "provider": "getlabs",
           "provider_id": "123",
           "start_at": "2022-01-01T00:00:00",
           "status": "confirmed",
           "type": "phlebotomy",
-          "user_id": "6e1a4785-8385-4833-a988-6b3ec666086e"
+          "user_id": "e3e481f7-0d54-46ad-a1a5-2222b0bae1ca"
         }
       },
       "ClientFacingAppointmentCancellationReason": {
@@ -26686,7 +26727,7 @@
         ],
         "title": "ClientFacingAppointmentCancellationReason",
         "example": {
-          "id": "3a823b63-68a7-46b9-974c-89ff27d22b87",
+          "id": "a6a856bc-07a2-4694-a5e2-1258c9813835",
           "is_refundable": true,
           "name": "I'm feeling sick"
         }
@@ -26773,9 +26814,9 @@
         "title": "ClientFacingAtHomePhlebotomyOrder",
         "description": "Schema for a at-home-phlebotomy test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "2f67c66a-10c2-46ec-adc0-efa9db2dbc9d",
+          "appointment_id": "a64bac0b-a389-452b-aadc-992637b3a9fb",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "891a3308-e5cc-41b3-858c-16bb1618ac41",
+          "id": "9a4f49f1-6338-4f94-acba-269595f1d80f",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -27032,7 +27073,7 @@
         "example": {
           "diastolic": 75,
           "systolic": 125,
-          "timestamp": "2026-12-03T12:44:40+00:00",
+          "timestamp": "2026-12-08T11:07:47+00:00",
           "unit": "mmHg"
         }
       },
@@ -28234,12 +28275,12 @@
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
           "interpretation": "normal",
-          "order_id": "6e5d6c05-9138-497c-9c1d-3685f9e69919",
+          "order_id": "d17fa680-dd1a-4264-abfb-3b7d53fbdc02",
           "sample_id": "123456789",
           "status": "final",
-          "team_id": "696fad58-5978-4fe6-bd4e-067809aaf9a7",
+          "team_id": "e63d063a-9c6f-45c3-bb9d-ffc0bad3a251",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "499a326d-d566-44f4-a18f-1c7067e14a0e"
+          "user_id": "d5dc14fd-ec71-40ad-85c8-626e88c3e670"
         }
       },
       "ClientFacingDaylightExposureSample": {
@@ -31752,7 +31793,7 @@
         ],
         "title": "ClientFacingMindfulnessMinutesTimeseries",
         "example": {
-          "end": "2026-12-03T12:49:40.721201+00:00",
+          "end": "2026-12-08T11:12:47.747420+00:00",
           "start": "2023-02-13T14:57:24+00:00",
           "unit": "min",
           "value": 42
@@ -31895,7 +31936,7 @@
         "description": "Schema for an on-site collection order in the client facing API.\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "a4db2209-286e-4658-b796-5b2a5d566706",
+          "id": "950bc253-406f-4e11-9911-4caf748e0745",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -32310,8 +32351,8 @@
             }
           ],
           "has_abn": false,
-          "health_insurace_id": "a8cfc480-6ba9-4e66-9306-83496d0ea5f2",
-          "id": "ab60a449-c502-42ea-87d9-4f80180e37a8",
+          "health_insurace_id": "747b3982-8bd6-4753-83ac-db2236d84891",
+          "id": "8aaee622-4f20-438e-907f-573ec82a6ef9",
           "lab_test": {
             "description": "Cholesterol test",
             "method": "testkit",
@@ -32364,9 +32405,9 @@
           "requisition_form_url": "https://www.example.com",
           "sample_id": "123456789",
           "status": "collecting_sample",
-          "team_id": "235cfda5-01ef-4b2f-973b-fe2f629e7ce0",
+          "team_id": "1e9a4776-e2de-42c7-935f-161099e7154e",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "2ff02cd1-a465-4934-b4dc-b78d29c915a7"
+          "user_id": "bfa4f75f-a934-420e-aa67-8c58a028ff49"
         }
       },
       "ClientFacingOrderEvent": {
@@ -33468,7 +33509,7 @@
         "title": "ClientFacingShipment",
         "description": "Schema for a Shipment in the client facing API.\n\nTo be used as part of a ClientFacingTestkitOrder.",
         "example": {
-          "id": "40b37b2a-1451-412d-a159-b9b2dd7ea79a",
+          "id": "5c2e2fd7-6bed-425b-895f-0866278b79d1",
           "inbound_courier": "usps",
           "inbound_tracking_number": "<inbound_tracking_number>",
           "inbound_tracking_url": "<inbound_tracking_url>",
@@ -34274,97 +34315,97 @@
           "heartrate": [
             {
               "id": 0,
-              "timestamp": "2026-12-03T12:44:44.328870+00:00",
+              "timestamp": "2026-12-08T11:07:51.491342+00:00",
               "unit": "bpm",
-              "value": 62
+              "value": 107
             },
             {
               "id": 1,
-              "timestamp": "2026-12-03T12:45:14.328907+00:00",
+              "timestamp": "2026-12-08T11:08:21.491374+00:00",
               "unit": "bpm",
-              "value": 50
+              "value": 100
             },
             {
               "id": 2,
-              "timestamp": "2026-12-03T12:45:44.328935+00:00",
+              "timestamp": "2026-12-08T11:08:51.491392+00:00",
               "unit": "bpm",
-              "value": 145
+              "value": 114
             },
             {
               "id": 3,
-              "timestamp": "2026-12-03T12:46:14.328952+00:00",
+              "timestamp": "2026-12-08T11:09:21.491408+00:00",
               "unit": "bpm",
-              "value": 27
+              "value": 107
             },
             {
               "id": 4,
-              "timestamp": "2026-12-03T12:46:44.328970+00:00",
+              "timestamp": "2026-12-08T11:09:51.491424+00:00",
               "unit": "bpm",
-              "value": 24
+              "value": 60
             }
           ],
           "hrv": [
             {
               "id": 0,
-              "timestamp": "2026-12-03T12:44:44.328493+00:00",
+              "timestamp": "2026-12-08T11:07:51.490968+00:00",
               "unit": "rmssd",
-              "value": 58
+              "value": 5
             },
             {
               "id": 1,
-              "timestamp": "2026-12-03T12:45:14.328744+00:00",
+              "timestamp": "2026-12-08T11:08:21.491142+00:00",
               "unit": "rmssd",
-              "value": 40
+              "value": 43
             },
             {
               "id": 2,
-              "timestamp": "2026-12-03T12:45:44.328785+00:00",
+              "timestamp": "2026-12-08T11:08:51.491184+00:00",
               "unit": "rmssd",
-              "value": 11
+              "value": 13
             },
             {
               "id": 3,
-              "timestamp": "2026-12-03T12:46:14.328825+00:00",
+              "timestamp": "2026-12-08T11:09:21.491238+00:00",
               "unit": "rmssd",
-              "value": 91
+              "value": 46
             },
             {
               "id": 4,
-              "timestamp": "2026-12-03T12:46:44.328847+00:00",
+              "timestamp": "2026-12-08T11:09:51.491321+00:00",
               "unit": "rmssd",
-              "value": 49
+              "value": 14
             }
           ],
           "respiratory_rate": [
             {
               "id": 0,
-              "timestamp": "2026-12-03T12:44:44.328988+00:00",
+              "timestamp": "2026-12-08T11:07:51.491441+00:00",
               "unit": "bpm",
-              "value": 24
+              "value": 11
             },
             {
               "id": 1,
-              "timestamp": "2026-12-03T12:45:14.329006+00:00",
+              "timestamp": "2026-12-08T11:08:21.491457+00:00",
               "unit": "bpm",
-              "value": 20
+              "value": 30
             },
             {
               "id": 2,
-              "timestamp": "2026-12-03T12:45:44.329024+00:00",
+              "timestamp": "2026-12-08T11:08:51.491485+00:00",
               "unit": "bpm",
-              "value": 27
+              "value": 9
             },
             {
               "id": 3,
-              "timestamp": "2026-12-03T12:46:14.329040+00:00",
+              "timestamp": "2026-12-08T11:09:21.491501+00:00",
               "unit": "bpm",
-              "value": 29
+              "value": 9
             },
             {
               "id": 4,
-              "timestamp": "2026-12-03T12:46:44.329057+00:00",
+              "timestamp": "2026-12-08T11:09:51.491516+00:00",
               "unit": "bpm",
-              "value": 27
+              "value": 20
             }
           ]
         }
@@ -35682,10 +35723,10 @@
         "description": "Schema for a testkit order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "d2ca74b0-434c-47b5-a994-2e7e46f78168",
+          "id": "da73ffd6-afc1-46dc-9762-8339ee46c07e",
           "shipment": {
             "created_at": "2020-01-01T00:00:00.000Z",
-            "id": "1a9c764d-d1c7-483b-839d-76d26bca439b",
+            "id": "9947c154-71d3-4243-8976-441c4fc305c5",
             "inbound_courier": "usps",
             "inbound_tracking_number": "<inbound_tracking_number>",
             "inbound_tracking_url": "<inbound_tracking_url>",
@@ -35889,7 +35930,7 @@
           "client_user_id": "ZTEwZjNjMjctOTI2ZS00M2Vm",
           "connected_sources": [
             {
-              "created_on": "2026-12-03T12:44:38+00:00",
+              "created_on": "2026-12-08T11:07:44+00:00",
               "source": {
                 "logo": "logo_url",
                 "name": "Oura",
@@ -35897,16 +35938,16 @@
               }
             }
           ],
-          "created_on": "2026-12-03T12:44:38+00:00",
+          "created_on": "2026-12-08T11:07:44+00:00",
           "fallback_birth_date": {
             "source_slug": "manual",
-            "updated_at": "2026-12-03T12:44:38+00:00",
+            "updated_at": "2026-12-08T11:07:44+00:00",
             "value": "1989-09-12"
           },
           "fallback_time_zone": {
             "id": "Europe/London",
             "source_slug": "manual",
-            "updated_at": "2026-12-03T12:44:38+00:00"
+            "updated_at": "2026-12-08T11:07:44+00:00"
           },
           "team_id": "56bd81c9-6219-4000-a775-ae85526eba18",
           "user_id": "56bd81c9-6219-4000-a775-ae85526eba18"
@@ -36143,9 +36184,9 @@
         "title": "ClientFacingWalkInTestOrder",
         "description": "Schema for a walk-in test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "a8fe6204-c109-4735-9aa2-978ec3e728b4",
+          "appointment_id": "d6ab0bbf-c1b6-4323-bc25-fa15d24dc36d",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "24c819ad-765a-46ab-bc0b-bd1620bb755e",
+          "id": "2b06f068-239d-49f8-b2ef-e51881b13a8e",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -38551,7 +38592,7 @@
               "third"
             ]
           },
-          "query_id": "c0e723b9-f5eb-476b-a0ee-4d25f1ded979",
+          "query_id": "a0b597ce-4664-43ad-9f8c-ec44dafcdcfa",
           "query_slug": "sleep-analysis-v1"
         }
       },
@@ -38834,6 +38875,15 @@
               }
             ],
             "title": "Checkout Addendum Id"
+          },
+          "walk_in_collection_networks": {
+            "items": {
+              "$ref": "#/components/schemas/WalkInCollectionNetworkSlug"
+            },
+            "type": "array",
+            "maxItems": 1,
+            "title": "Walk In Collection Networks",
+            "description": "The collection network whose PSC the patient will visit, at most one. Required when the lab fee is paid to the lab or the customer, as for Labcorp orders in NY, NJ and RI and for orders on the customer's own lab account elsewhere, since the PSC then decides who is paid the draw fee. Without one, the draw is priced at the highest draw fee across the networks the team can book for the lab and state."
           }
         },
         "type": "object",
@@ -40999,7 +41049,8 @@
         "enum": [
           "non_retriable_error",
           "unexpected_error",
-          "retry_quota_exhausted"
+          "retry_quota_exhausted",
+          "sdk_window_skipped"
         ],
         "title": "HistoricalPullNonRetriableErrorDetails",
         "description": "ℹ️ This enum is non-exhaustive."
@@ -47573,6 +47624,22 @@
               }
             ],
             "title": "Priority"
+          },
+          "walk_in_collection_networks": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/WalkInCollectionNetworkSlug"
+                },
+                "type": "array",
+                "maxItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Walk In Collection Networks",
+            "description": "Replaces the quote's collection network, at most one, and prices the draw again. A network can't be removed."
           }
         },
         "type": "object",
@@ -53451,7 +53518,7 @@
               {
                 "data": [
                   {
-                    "end": "2026-12-03T12:49:40.721201+00:00",
+                    "end": "2026-12-08T11:12:47.747420+00:00",
                     "start": "2023-02-13T14:57:24+00:00",
                     "unit": "min",
                     "value": 42
@@ -55035,7 +55102,7 @@
                   {
                     "diastolic": 75,
                     "systolic": 125,
-                    "timestamp": "2026-12-03T12:44:40+00:00",
+                    "timestamp": "2026-12-08T11:07:47+00:00",
                     "unit": "mmHg"
                   }
                 ],
