@@ -3,7 +3,7 @@
   "info": {
     "title": "Junction API",
     "description": "https://docs.junction.com/",
-    "version": "0.5.159"
+    "version": "0.5.161"
   },
   "paths": {
     "/v2/link/bulk_op": {
@@ -12664,10 +12664,10 @@
                   "$ref": "#/components/schemas/ClientFacingAppointment"
                 },
                 "example": {
-                  "id": "66bf14ee-60d6-430a-9721-ac36e98baeec",
-                  "user_id": "14971d30-15c2-45d4-81eb-324668f1e4d9",
-                  "order_id": "90ede3c0-cbee-4304-bd4f-388af28e35c0",
-                  "order_transaction_id": "507b0ba7-b4df-4d48-a8f0-2db71ca5369c",
+                  "id": "d8614961-0b3e-437a-8fa6-88c603d41a86",
+                  "user_id": "331035ad-9260-4ed1-8f54-39b77b45ffa2",
+                  "order_id": "91ef65fb-7a1b-4c00-a178-3825c1d9aa89",
+                  "order_transaction_id": "9bbb1926-94c4-4161-a6c2-db4978621bfb",
                   "address": {
                     "first_line": "123 Main St.",
                     "second_line": "Apt. 208",
@@ -16195,6 +16195,53 @@
         },
         "x-fern-sdk-group-name": "checkout",
         "x-fern-sdk-method-name": "get_checkout_session",
+        "x-fern-availability": "beta"
+      }
+    },
+    "/checkout/v1/session/{checkout_session_id}/create_receipt_url": {
+      "post": {
+        "tags": [
+          "checkout"
+        ],
+        "summary": "Create Session Receipt Url",
+        "description": "Create a short-lived download URL for the checkout session's receipt PDF.\n\nThe receipt is available once the card payment is captured. Until then the card is only authorized and this\nreturns 404. It shows the quote's lines, naming the lab on each line paid to it, then tax and the total.",
+        "operationId": "create_session_receipt_url_checkout_v1_session__checkout_session_id__create_receipt_url_post",
+        "parameters": [
+          {
+            "name": "checkout_session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Checkout Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateFileUrlResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": "checkout",
+        "x-fern-sdk-method-name": "create_checkout_session_receipt_url",
         "x-fern-availability": "beta"
       }
     },
@@ -27260,19 +27307,19 @@
           ],
           "external_id": "ext-123",
           "iana_timezone": "America/New_York",
-          "id": "dffef810-bc32-4a0c-b429-ea852e2d5032",
+          "id": "891b724a-1f23-451d-b737-1f88a3e52cf5",
           "location": {
             "lat": 37.7749295,
             "lng": -122.4194155
           },
-          "order_id": "9bf6b81f-0654-4eb6-88ab-9fdfb39e39b6",
-          "order_transaction_id": "dae87a9c-63b0-4c18-a7cd-2db1cd913092",
+          "order_id": "2708e91b-23ef-4c65-8bb2-324db6e9b66e",
+          "order_transaction_id": "706098af-af72-43d2-a7dc-c3a8fe826494",
           "provider": "getlabs",
           "provider_id": "123",
           "start_at": "2022-01-01T00:00:00",
           "status": "confirmed",
           "type": "phlebotomy",
-          "user_id": "bf711c30-0b12-4fe6-bb41-b7d65e40e31d"
+          "user_id": "c1ff9a5e-034b-4669-b32f-18021b119167"
         }
       },
       "ClientFacingAppointmentCancellationReason": {
@@ -27299,7 +27346,7 @@
         ],
         "title": "ClientFacingAppointmentCancellationReason",
         "example": {
-          "id": "fa3377d6-7dac-414d-8e68-2fd671652024",
+          "id": "d4d426be-c087-4530-be01-1b03dbd684bf",
           "is_refundable": true,
           "name": "I'm feeling sick"
         }
@@ -27386,9 +27433,9 @@
         "title": "ClientFacingAtHomePhlebotomyOrder",
         "description": "Schema for a at-home-phlebotomy test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "9a85a082-662b-4f98-b584-841ddd20e3b8",
+          "appointment_id": "be2423a8-cae1-4145-9ad0-dcfbaffd6e10",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "0eb977bb-e3a7-404a-97fc-f5a6b67e6066",
+          "id": "3775ec59-2653-4bfe-85ae-1dc01381abda",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -27645,7 +27692,7 @@
         "example": {
           "diastolic": 75,
           "systolic": 125,
-          "timestamp": "2026-12-15T13:14:02+00:00",
+          "timestamp": "2026-12-15T16:54:24+00:00",
           "unit": "mmHg"
         }
       },
@@ -28847,12 +28894,12 @@
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
           "interpretation": "normal",
-          "order_id": "05cb5ae4-6f4a-4471-ac11-75b40c33d23b",
+          "order_id": "c09f6193-f74c-4aeb-8842-ab90717e3ec3",
           "sample_id": "123456789",
           "status": "final",
-          "team_id": "c6ba704c-e7d6-4310-bb59-f8136ad3c00a",
+          "team_id": "c49a52e0-4f7b-4dbc-88ed-e675fa23c3a3",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "20e2467e-19f7-4c93-985c-14d1a0bc6749"
+          "user_id": "a0351bed-7984-4e20-b05d-f9a078d98d84"
         }
       },
       "ClientFacingDaylightExposureSample": {
@@ -32365,7 +32412,7 @@
         ],
         "title": "ClientFacingMindfulnessMinutesTimeseries",
         "example": {
-          "end": "2026-12-15T13:19:02.349906+00:00",
+          "end": "2026-12-15T16:59:23.908598+00:00",
           "start": "2023-02-13T14:57:24+00:00",
           "unit": "min",
           "value": 42
@@ -32508,7 +32555,7 @@
         "description": "Schema for an on-site collection order in the client facing API.\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "8eb57bf4-bf48-4928-927a-f50a1b877f90",
+          "id": "5f7ced22-3123-4de6-8975-0da9bbb55f64",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -32923,8 +32970,8 @@
             }
           ],
           "has_abn": false,
-          "health_insurace_id": "f65df6d0-353b-4a74-bd64-a034ffb49029",
-          "id": "24ac4ed4-3626-4f20-b97a-6ce973069a9e",
+          "health_insurace_id": "205d07d9-5267-4391-8a28-58deafaaa80f",
+          "id": "ac329d01-990c-4411-a194-31101cfa40f0",
           "lab_test": {
             "description": "Cholesterol test",
             "method": "testkit",
@@ -32977,9 +33024,9 @@
           "requisition_form_url": "https://www.example.com",
           "sample_id": "123456789",
           "status": "collecting_sample",
-          "team_id": "b696406b-fda8-4a9c-b2b8-3f1bf196c359",
+          "team_id": "7d85c19a-36c5-44cf-9d76-ce43642a8a0e",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "06eed55a-667d-492f-809f-dcaeb319ded8"
+          "user_id": "1d09c8e5-26b3-47d3-854f-1b4229dc478b"
         }
       },
       "ClientFacingOrderEvent": {
@@ -34081,7 +34128,7 @@
         "title": "ClientFacingShipment",
         "description": "Schema for a Shipment in the client facing API.\n\nTo be used as part of a ClientFacingTestkitOrder.",
         "example": {
-          "id": "ea438d07-7e8e-405e-be0e-9d351d9f1e58",
+          "id": "b039dd97-f4c0-4d61-82fc-12d4035b33ca",
           "inbound_courier": "usps",
           "inbound_tracking_number": "<inbound_tracking_number>",
           "inbound_tracking_url": "<inbound_tracking_url>",
@@ -34887,97 +34934,97 @@
           "heartrate": [
             {
               "id": 0,
-              "timestamp": "2026-12-15T13:14:05.160869+00:00",
+              "timestamp": "2026-12-15T16:54:26.627768+00:00",
               "unit": "bpm",
-              "value": 118
+              "value": 117
             },
             {
               "id": 1,
-              "timestamp": "2026-12-15T13:14:35.160889+00:00",
+              "timestamp": "2026-12-15T16:54:56.627788+00:00",
               "unit": "bpm",
-              "value": 115
+              "value": 75
             },
             {
               "id": 2,
-              "timestamp": "2026-12-15T13:15:05.160906+00:00",
+              "timestamp": "2026-12-15T16:55:26.627805+00:00",
               "unit": "bpm",
-              "value": 10
+              "value": 171
             },
             {
               "id": 3,
-              "timestamp": "2026-12-15T13:15:35.160923+00:00",
+              "timestamp": "2026-12-15T16:55:56.627822+00:00",
               "unit": "bpm",
               "value": 132
             },
             {
               "id": 4,
-              "timestamp": "2026-12-15T13:16:05.160940+00:00",
+              "timestamp": "2026-12-15T16:56:26.627848+00:00",
               "unit": "bpm",
-              "value": 80
+              "value": 52
             }
           ],
           "hrv": [
             {
               "id": 0,
-              "timestamp": "2026-12-15T13:14:05.160594+00:00",
+              "timestamp": "2026-12-15T16:54:26.627454+00:00",
               "unit": "rmssd",
-              "value": 81
+              "value": 79
             },
             {
               "id": 1,
-              "timestamp": "2026-12-15T13:14:35.160763+00:00",
+              "timestamp": "2026-12-15T16:54:56.627630+00:00",
               "unit": "rmssd",
-              "value": 92
+              "value": 89
             },
             {
               "id": 2,
-              "timestamp": "2026-12-15T13:15:05.160799+00:00",
+              "timestamp": "2026-12-15T16:55:26.627667+00:00",
               "unit": "rmssd",
-              "value": 40
+              "value": 78
             },
             {
               "id": 3,
-              "timestamp": "2026-12-15T13:15:35.160828+00:00",
+              "timestamp": "2026-12-15T16:55:56.627715+00:00",
               "unit": "rmssd",
-              "value": 86
+              "value": 13
             },
             {
               "id": 4,
-              "timestamp": "2026-12-15T13:16:05.160848+00:00",
+              "timestamp": "2026-12-15T16:56:26.627738+00:00",
               "unit": "rmssd",
-              "value": 88
+              "value": 20
             }
           ],
           "respiratory_rate": [
             {
               "id": 0,
-              "timestamp": "2026-12-15T13:14:05.160984+00:00",
+              "timestamp": "2026-12-15T16:54:26.627865+00:00",
               "unit": "bpm",
               "value": 10
             },
             {
               "id": 1,
-              "timestamp": "2026-12-15T13:14:35.161010+00:00",
+              "timestamp": "2026-12-15T16:54:56.627881+00:00",
+              "unit": "bpm",
+              "value": 9
+            },
+            {
+              "id": 2,
+              "timestamp": "2026-12-15T16:55:26.627896+00:00",
               "unit": "bpm",
               "value": 25
             },
             {
-              "id": 2,
-              "timestamp": "2026-12-15T13:15:05.161027+00:00",
-              "unit": "bpm",
-              "value": 12
-            },
-            {
               "id": 3,
-              "timestamp": "2026-12-15T13:15:35.161042+00:00",
+              "timestamp": "2026-12-15T16:55:56.627912+00:00",
               "unit": "bpm",
-              "value": 26
+              "value": 17
             },
             {
               "id": 4,
-              "timestamp": "2026-12-15T13:16:05.161058+00:00",
+              "timestamp": "2026-12-15T16:56:26.627935+00:00",
               "unit": "bpm",
-              "value": 26
+              "value": 29
             }
           ]
         }
@@ -36370,10 +36417,10 @@
         "description": "Schema for a testkit order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "6ac0bb86-2ab3-418a-ae62-cabe914c177b",
+          "id": "dfb3c578-3e9b-46a7-aaf7-7a066b977fa4",
           "shipment": {
             "created_at": "2020-01-01T00:00:00.000Z",
-            "id": "951d3ea6-ace9-446b-93e8-4043628505c7",
+            "id": "ead1b33f-c90a-44c6-9d00-990a6e176799",
             "inbound_courier": "usps",
             "inbound_tracking_number": "<inbound_tracking_number>",
             "inbound_tracking_url": "<inbound_tracking_url>",
@@ -36577,7 +36624,7 @@
           "client_user_id": "ZTEwZjNjMjctOTI2ZS00M2Vm",
           "connected_sources": [
             {
-              "created_on": "2026-12-15T13:13:59+00:00",
+              "created_on": "2026-12-15T16:54:21+00:00",
               "source": {
                 "logo": "logo_url",
                 "name": "Oura",
@@ -36585,16 +36632,16 @@
               }
             }
           ],
-          "created_on": "2026-12-15T13:13:59+00:00",
+          "created_on": "2026-12-15T16:54:21+00:00",
           "fallback_birth_date": {
             "source_slug": "manual",
-            "updated_at": "2026-12-15T13:13:59+00:00",
+            "updated_at": "2026-12-15T16:54:21+00:00",
             "value": "1989-09-12"
           },
           "fallback_time_zone": {
             "id": "Europe/London",
             "source_slug": "manual",
-            "updated_at": "2026-12-15T13:13:59+00:00"
+            "updated_at": "2026-12-15T16:54:21+00:00"
           },
           "team_id": "56bd81c9-6219-4000-a775-ae85526eba18",
           "user_id": "56bd81c9-6219-4000-a775-ae85526eba18"
@@ -36831,9 +36878,9 @@
         "title": "ClientFacingWalkInTestOrder",
         "description": "Schema for a walk-in test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "679fc86c-d816-4716-b1dd-277e89b8fca3",
+          "appointment_id": "64a9cecf-ce99-4b4b-9d2d-c4ad5b22b110",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "7ef350c6-c85d-4e28-8191-83c3b50a4f21",
+          "id": "62bef45a-3178-4f0c-b0ce-a5410715c70d",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -39239,7 +39286,7 @@
               "third"
             ]
           },
-          "query_id": "40bd6bda-f10a-490c-8f61-bb39e896669f",
+          "query_id": "902ea9a7-750f-4c49-9155-8ea42af4860c",
           "query_slug": "sleep-analysis-v1"
         }
       },
@@ -54340,7 +54387,7 @@
               {
                 "data": [
                   {
-                    "end": "2026-12-15T13:19:02.349906+00:00",
+                    "end": "2026-12-15T16:59:23.908598+00:00",
                     "start": "2023-02-13T14:57:24+00:00",
                     "unit": "min",
                     "value": 42
@@ -55924,7 +55971,7 @@
                   {
                     "diastolic": 75,
                     "systolic": 125,
-                    "timestamp": "2026-12-15T13:14:02+00:00",
+                    "timestamp": "2026-12-15T16:54:24+00:00",
                     "unit": "mmHg"
                   }
                 ],
