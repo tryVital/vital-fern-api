@@ -3,7 +3,7 @@
   "info": {
     "title": "Junction API",
     "description": "https://docs.junction.com/",
-    "version": "0.5.161"
+    "version": "0.5.163"
   },
   "paths": {
     "/v2/link/bulk_op": {
@@ -12257,6 +12257,25 @@
             "description": "Filter by lab partner IDs."
           },
           {
+            "name": "lab_account_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by lab account ID.",
+              "title": "Lab Account Id"
+            },
+            "description": "Filter by lab account ID."
+          },
+          {
             "name": "lab_test_ids",
             "in": "query",
             "required": false,
@@ -12664,10 +12683,10 @@
                   "$ref": "#/components/schemas/ClientFacingAppointment"
                 },
                 "example": {
-                  "id": "d8614961-0b3e-437a-8fa6-88c603d41a86",
-                  "user_id": "331035ad-9260-4ed1-8f54-39b77b45ffa2",
-                  "order_id": "91ef65fb-7a1b-4c00-a178-3825c1d9aa89",
-                  "order_transaction_id": "9bbb1926-94c4-4161-a6c2-db4978621bfb",
+                  "id": "551fc429-0a3f-4e23-94ba-7682ef9ba7e0",
+                  "user_id": "5b2b6547-9452-4a32-af8a-d2fdc33254e0",
+                  "order_id": "7702c8da-f929-46f6-af7a-ba26b26df4e9",
+                  "order_transaction_id": "fee62d43-c266-44a4-85bb-cae28207d2fe",
                   "address": {
                     "first_line": "123 Main St.",
                     "second_line": "Apt. 208",
@@ -13604,8 +13623,9 @@
           "order"
         ],
         "summary": "Get Order Labels",
-        "description": "This endpoint returns the printed labels for the order.",
+        "description": "This endpoint returns the printed labels for the order. Deprecated: use `POST /v3/order/{order_id}/create_labels_url`.",
         "operationId": "get_order_labels_v3_order__order_id__labels_pdf_get",
+        "deprecated": true,
         "parameters": [
           {
             "name": "order_id",
@@ -13672,7 +13692,78 @@
         },
         "x-fern-sdk-group-name": "lab_tests",
         "x-fern-sdk-method-name": "get_labels_pdf",
-        "x-fern-streaming": true
+        "x-fern-streaming": true,
+        "x-fern-availability": "deprecated"
+      }
+    },
+    "/v3/order/{order_id}/create_labels_url": {
+      "post": {
+        "tags": [
+          "order"
+        ],
+        "summary": "Create Order Labels Url",
+        "description": "Create a short-lived download URL for the order's printed labels PDF.",
+        "operationId": "create_order_labels_url_v3_order__order_id__create_labels_url_post",
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Order Id"
+            }
+          },
+          {
+            "name": "number_of_labels",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Number of labels to generate",
+              "default": 3,
+              "title": "Number Of Labels"
+            },
+            "description": "Number of labels to generate"
+          },
+          {
+            "name": "collection_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Collection date",
+              "title": "Collection Date"
+            },
+            "description": "Collection date"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateFileUrlResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": "lab_tests",
+        "x-fern-sdk-method-name": "create_order_labels_url"
       }
     },
     "/v3/order/psc/appointment/availability": {
@@ -14295,6 +14386,104 @@
         },
         "x-fern-sdk-group-name": "lab_tests",
         "x-fern-sdk-method-name": "get_order_tracking"
+      }
+    },
+    "/v3/order/{order_id}/communication": {
+      "get": {
+        "tags": [
+          "order"
+        ],
+        "summary": "Get Order Communications",
+        "description": "List the email and SMS messages Junction sent for an order, newest first, with each message's latest delivery status.",
+        "operationId": "get_order_communications_v3_order__order_id__communication_get",
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Your Order ID.",
+              "title": "Order Id"
+            },
+            "description": "Your Order ID."
+          },
+          {
+            "name": "channel",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/OrderCommunicationType"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Return only messages on this channel.",
+              "title": "Channel"
+            },
+            "description": "Return only messages on this channel."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "The maximum number of messages to return.",
+              "default": 50,
+              "title": "Limit"
+            },
+            "description": "The maximum number of messages to return."
+          },
+          {
+            "name": "next_cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The cursor for fetching the next page, or `null` to fetch the first page.",
+              "title": "Next Cursor"
+            },
+            "description": "The cursor for fetching the next page, or `null` to fetch the first page."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetOrderCommunicationsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": "lab_tests",
+        "x-fern-sdk-method-name": "get_order_communications"
       }
     },
     "/v3/order/{order_id}/collection_instruction_pdf": {
@@ -15372,10 +15561,10 @@
                   "type": "null"
                 }
               ],
-              "description": "Search by patient first name, last name, or date of birth (e.g. `Alice`, `Smith`, or `1990-01-15`).",
+              "description": "Search by patient first name, last name, or date of birth (e.g. `Alice`, `Smith`, or `1990-01-15`), or by the raw result ID, order ID, or Junction user ID.",
               "title": "Search Input"
             },
-            "description": "Search by patient first name, last name, or date of birth (e.g. `Alice`, `Smith`, or `1990-01-15`)."
+            "description": "Search by patient first name, last name, or date of birth (e.g. `Alice`, `Smith`, or `1990-01-15`), or by the raw result ID, order ID, or Junction user ID."
           },
           {
             "name": "critical_only",
@@ -15406,6 +15595,25 @@
               "title": "Physician Npi"
             },
             "description": "Filter by the NPI of the ordering physician reported by the lab on the result."
+          },
+          {
+            "name": "lab_account_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by the lab account reported on the result.",
+              "title": "Lab Account Id"
+            },
+            "description": "Filter by the lab account reported on the result."
           }
         ],
         "responses": {
@@ -27307,19 +27515,19 @@
           ],
           "external_id": "ext-123",
           "iana_timezone": "America/New_York",
-          "id": "891b724a-1f23-451d-b737-1f88a3e52cf5",
+          "id": "af641b8f-a1a6-478b-9fbb-b203aac8cedc",
           "location": {
             "lat": 37.7749295,
             "lng": -122.4194155
           },
-          "order_id": "2708e91b-23ef-4c65-8bb2-324db6e9b66e",
-          "order_transaction_id": "706098af-af72-43d2-a7dc-c3a8fe826494",
+          "order_id": "bcde5fae-1a83-4e90-953a-a8e1db44da14",
+          "order_transaction_id": "bec452e0-897f-4bf9-978a-3738967cb968",
           "provider": "getlabs",
           "provider_id": "123",
           "start_at": "2022-01-01T00:00:00",
           "status": "confirmed",
           "type": "phlebotomy",
-          "user_id": "c1ff9a5e-034b-4669-b32f-18021b119167"
+          "user_id": "eb6f3e7e-86ee-4355-88d2-40abbc6b8c60"
         }
       },
       "ClientFacingAppointmentCancellationReason": {
@@ -27346,7 +27554,7 @@
         ],
         "title": "ClientFacingAppointmentCancellationReason",
         "example": {
-          "id": "d4d426be-c087-4530-be01-1b03dbd684bf",
+          "id": "f3129351-9441-4cd5-a78c-09495b8b3754",
           "is_refundable": true,
           "name": "I'm feeling sick"
         }
@@ -27433,9 +27641,9 @@
         "title": "ClientFacingAtHomePhlebotomyOrder",
         "description": "Schema for a at-home-phlebotomy test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "be2423a8-cae1-4145-9ad0-dcfbaffd6e10",
+          "appointment_id": "b52cf880-146e-4c76-bf69-58d2c20231d6",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "3775ec59-2653-4bfe-85ae-1dc01381abda",
+          "id": "4d045187-c22d-4dd4-bf17-d07812799eba",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -27692,7 +27900,7 @@
         "example": {
           "diastolic": 75,
           "systolic": 125,
-          "timestamp": "2026-12-15T16:54:24+00:00",
+          "timestamp": "2026-12-16T13:22:59+00:00",
           "unit": "mmHg"
         }
       },
@@ -28894,12 +29102,12 @@
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
           "interpretation": "normal",
-          "order_id": "c09f6193-f74c-4aeb-8842-ab90717e3ec3",
+          "order_id": "e3ec7150-ff04-472b-943e-f3d12736ffa7",
           "sample_id": "123456789",
           "status": "final",
-          "team_id": "c49a52e0-4f7b-4dbc-88ed-e675fa23c3a3",
+          "team_id": "bc44cc1b-d9e7-4de1-b299-a383b8b998f8",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "a0351bed-7984-4e20-b05d-f9a078d98d84"
+          "user_id": "272bc646-45fc-4f11-b820-a2f35736ca24"
         }
       },
       "ClientFacingDaylightExposureSample": {
@@ -32412,7 +32620,7 @@
         ],
         "title": "ClientFacingMindfulnessMinutesTimeseries",
         "example": {
-          "end": "2026-12-15T16:59:23.908598+00:00",
+          "end": "2026-12-16T13:27:59.666526+00:00",
           "start": "2023-02-13T14:57:24+00:00",
           "unit": "min",
           "value": 42
@@ -32555,7 +32763,7 @@
         "description": "Schema for an on-site collection order in the client facing API.\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "5f7ced22-3123-4de6-8975-0da9bbb55f64",
+          "id": "343cc26d-41b9-435f-bbe3-4d4da74c77b9",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -32699,6 +32907,17 @@
               }
             ],
             "title": "Clinical Notes"
+          },
+          "patient_communication_override": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PatientCommunicationOverride"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation."
           },
           "created_at": {
             "type": "string",
@@ -32970,8 +33189,8 @@
             }
           ],
           "has_abn": false,
-          "health_insurace_id": "205d07d9-5267-4391-8a28-58deafaaa80f",
-          "id": "ac329d01-990c-4411-a194-31101cfa40f0",
+          "health_insurace_id": "ef01c73c-42b9-4f79-b825-6039e1ecb817",
+          "id": "d327941b-d875-4ac8-b20b-895a7dcb5c5c",
           "lab_test": {
             "description": "Cholesterol test",
             "method": "testkit",
@@ -33024,10 +33243,66 @@
           "requisition_form_url": "https://www.example.com",
           "sample_id": "123456789",
           "status": "collecting_sample",
-          "team_id": "7d85c19a-36c5-44cf-9d76-ce43642a8a0e",
+          "team_id": "f69565ec-2199-4ffd-964d-7caf948a1e19",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "1d09c8e5-26b3-47d3-854f-1b4229dc478b"
+          "user_id": "9e941438-94ae-49f2-b0f7-becdd4c12d6c"
         }
+      },
+      "ClientFacingOrderCommunication": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id",
+            "description": "ID of the message's first recorded event. Stable across status updates."
+          },
+          "channel": {
+            "$ref": "#/components/schemas/OrderCommunicationType",
+            "description": "ℹ️ This enum is non-exhaustive."
+          },
+          "message_type": {
+            "$ref": "#/components/schemas/OrderCommunicationMessageType",
+            "description": "The order event the message announces, or `unknown`. ℹ️ This enum is non-exhaustive."
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderCommunicationStatus",
+            "description": "Latest known delivery status of the message. ℹ️ This enum is non-exhaustive."
+          },
+          "failure_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrderCommunicationFailureReason"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why a `failed` message failed, when known. ℹ️ This enum is non-exhaustive."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At",
+            "description": "Time of the message's first recorded event."
+          },
+          "status_updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Status Updated At",
+            "description": "Time of the event that set `status`."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "channel",
+          "message_type",
+          "status",
+          "failure_reason",
+          "created_at",
+          "status_updated_at"
+        ],
+        "title": "ClientFacingOrderCommunication"
       },
       "ClientFacingOrderEvent": {
         "properties": {
@@ -34128,7 +34403,7 @@
         "title": "ClientFacingShipment",
         "description": "Schema for a Shipment in the client facing API.\n\nTo be used as part of a ClientFacingTestkitOrder.",
         "example": {
-          "id": "b039dd97-f4c0-4d61-82fc-12d4035b33ca",
+          "id": "cb71b519-9b54-4da8-91c5-312cf18ec8a2",
           "inbound_courier": "usps",
           "inbound_tracking_number": "<inbound_tracking_number>",
           "inbound_tracking_url": "<inbound_tracking_url>",
@@ -34934,97 +35209,97 @@
           "heartrate": [
             {
               "id": 0,
-              "timestamp": "2026-12-15T16:54:26.627768+00:00",
+              "timestamp": "2026-12-16T13:23:01.776842+00:00",
               "unit": "bpm",
-              "value": 117
+              "value": 15
             },
             {
               "id": 1,
-              "timestamp": "2026-12-15T16:54:56.627788+00:00",
+              "timestamp": "2026-12-16T13:23:31.776859+00:00",
               "unit": "bpm",
-              "value": 75
+              "value": 42
             },
             {
               "id": 2,
-              "timestamp": "2026-12-15T16:55:26.627805+00:00",
+              "timestamp": "2026-12-16T13:24:01.776877+00:00",
               "unit": "bpm",
-              "value": 171
+              "value": 74
             },
             {
               "id": 3,
-              "timestamp": "2026-12-15T16:55:56.627822+00:00",
+              "timestamp": "2026-12-16T13:24:31.776893+00:00",
               "unit": "bpm",
-              "value": 132
+              "value": 73
             },
             {
               "id": 4,
-              "timestamp": "2026-12-15T16:56:26.627848+00:00",
+              "timestamp": "2026-12-16T13:25:01.776908+00:00",
               "unit": "bpm",
-              "value": 52
+              "value": 115
             }
           ],
           "hrv": [
             {
               "id": 0,
-              "timestamp": "2026-12-15T16:54:26.627454+00:00",
+              "timestamp": "2026-12-16T13:23:01.776537+00:00",
               "unit": "rmssd",
-              "value": 79
+              "value": 34
             },
             {
               "id": 1,
-              "timestamp": "2026-12-15T16:54:56.627630+00:00",
+              "timestamp": "2026-12-16T13:23:31.776713+00:00",
               "unit": "rmssd",
-              "value": 89
+              "value": 40
             },
             {
               "id": 2,
-              "timestamp": "2026-12-15T16:55:26.627667+00:00",
+              "timestamp": "2026-12-16T13:24:01.776750+00:00",
               "unit": "rmssd",
-              "value": 78
+              "value": 55
             },
             {
               "id": 3,
-              "timestamp": "2026-12-15T16:55:56.627715+00:00",
+              "timestamp": "2026-12-16T13:24:31.776781+00:00",
               "unit": "rmssd",
-              "value": 13
+              "value": 23
             },
             {
               "id": 4,
-              "timestamp": "2026-12-15T16:56:26.627738+00:00",
+              "timestamp": "2026-12-16T13:25:01.776820+00:00",
               "unit": "rmssd",
-              "value": 20
+              "value": 66
             }
           ],
           "respiratory_rate": [
             {
               "id": 0,
-              "timestamp": "2026-12-15T16:54:26.627865+00:00",
-              "unit": "bpm",
-              "value": 10
-            },
-            {
-              "id": 1,
-              "timestamp": "2026-12-15T16:54:56.627881+00:00",
-              "unit": "bpm",
-              "value": 9
-            },
-            {
-              "id": 2,
-              "timestamp": "2026-12-15T16:55:26.627896+00:00",
-              "unit": "bpm",
-              "value": 25
-            },
-            {
-              "id": 3,
-              "timestamp": "2026-12-15T16:55:56.627912+00:00",
+              "timestamp": "2026-12-16T13:23:01.776924+00:00",
               "unit": "bpm",
               "value": 17
             },
             {
-              "id": 4,
-              "timestamp": "2026-12-15T16:56:26.627935+00:00",
+              "id": 1,
+              "timestamp": "2026-12-16T13:23:31.776941+00:00",
               "unit": "bpm",
-              "value": 29
+              "value": 21
+            },
+            {
+              "id": 2,
+              "timestamp": "2026-12-16T13:24:01.776957+00:00",
+              "unit": "bpm",
+              "value": 14
+            },
+            {
+              "id": 3,
+              "timestamp": "2026-12-16T13:24:31.776972+00:00",
+              "unit": "bpm",
+              "value": 26
+            },
+            {
+              "id": 4,
+              "timestamp": "2026-12-16T13:25:01.776988+00:00",
+              "unit": "bpm",
+              "value": 22
             }
           ]
         }
@@ -36417,10 +36692,10 @@
         "description": "Schema for a testkit order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "dfb3c578-3e9b-46a7-aaf7-7a066b977fa4",
+          "id": "9eea59c5-8686-4685-9e8d-c6fd374c5ff3",
           "shipment": {
             "created_at": "2020-01-01T00:00:00.000Z",
-            "id": "ead1b33f-c90a-44c6-9d00-990a6e176799",
+            "id": "af23f1ee-f303-457f-b1a5-53352d6f0ab2",
             "inbound_courier": "usps",
             "inbound_tracking_number": "<inbound_tracking_number>",
             "inbound_tracking_url": "<inbound_tracking_url>",
@@ -36624,7 +36899,7 @@
           "client_user_id": "ZTEwZjNjMjctOTI2ZS00M2Vm",
           "connected_sources": [
             {
-              "created_on": "2026-12-15T16:54:21+00:00",
+              "created_on": "2026-12-16T13:22:57+00:00",
               "source": {
                 "logo": "logo_url",
                 "name": "Oura",
@@ -36632,16 +36907,16 @@
               }
             }
           ],
-          "created_on": "2026-12-15T16:54:21+00:00",
+          "created_on": "2026-12-16T13:22:57+00:00",
           "fallback_birth_date": {
             "source_slug": "manual",
-            "updated_at": "2026-12-15T16:54:21+00:00",
+            "updated_at": "2026-12-16T13:22:57+00:00",
             "value": "1989-09-12"
           },
           "fallback_time_zone": {
             "id": "Europe/London",
             "source_slug": "manual",
-            "updated_at": "2026-12-15T16:54:21+00:00"
+            "updated_at": "2026-12-16T13:22:57+00:00"
           },
           "team_id": "56bd81c9-6219-4000-a775-ae85526eba18",
           "user_id": "56bd81c9-6219-4000-a775-ae85526eba18"
@@ -36878,9 +37153,9 @@
         "title": "ClientFacingWalkInTestOrder",
         "description": "Schema for a walk-in test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "64a9cecf-ce99-4b4b-9d2d-c4ad5b22b110",
+          "appointment_id": "e35b01d1-e2cc-40c7-89bf-58dbd41854db",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "62bef45a-3178-4f0c-b0ce-a5410715c70d",
+          "id": "5d2f7e9f-5101-4d57-bdad-afdaa11da19c",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -39286,7 +39561,7 @@
               "third"
             ]
           },
-          "query_id": "902ea9a7-750f-4c49-9155-8ea42af4860c",
+          "query_id": "e591b435-8b99-4b6c-9eec-7d94d4d7d88c",
           "query_slug": "sleep-analysis-v1"
         }
       },
@@ -39964,6 +40239,17 @@
             ],
             "title": "Clinical Notes"
           },
+          "patient_communication_override": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PatientCommunicationOverride"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation."
+          },
           "lab_account_id": {
             "anyOf": [
               {
@@ -40080,6 +40366,17 @@
               }
             ],
             "title": "Lab Account Id"
+          },
+          "patient_communication_override": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PatientCommunicationOverride"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation."
           }
         },
         "type": "object",
@@ -41216,6 +41513,35 @@
         ],
         "title": "GetOrderCommunicationSettingsResponse"
       },
+      "GetOrderCommunicationsResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ClientFacingOrderCommunication"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor",
+            "description": "The cursor for fetching the next page, or `null` if there is no more data."
+          }
+        },
+        "type": "object",
+        "required": [
+          "data",
+          "next_cursor"
+        ],
+        "title": "GetOrderCommunicationsResponse"
+      },
       "GetOrderPhlebotomyAppointmentCancellationReasonsResponse": {
         "items": {
           "$ref": "#/components/schemas/ClientFacingAppointmentCancellationReason"
@@ -41996,6 +42322,17 @@
               }
             ],
             "title": "Lab Account Id"
+          },
+          "patient_communication_override": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PatientCommunicationOverride"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Patient communication channels for this order, per category. Categories left out use the team setting. Can't be changed after creation."
           }
         },
         "type": "object",
@@ -45028,6 +45365,62 @@
         "title": "OrderActivationType",
         "description": "ℹ️ This enum is non-exhaustive."
       },
+      "OrderCommunicationFailureReason": {
+        "type": "string",
+        "enum": [
+          "invalid_destination",
+          "recipient_suppressed",
+          "provider_rejected",
+          "delivery_failed"
+        ],
+        "title": "OrderCommunicationFailureReason",
+        "description": "ℹ️ This enum is non-exhaustive."
+      },
+      "OrderCommunicationMessageType": {
+        "type": "string",
+        "enum": [
+          "order_placed",
+          "requisition_ready",
+          "kit_shipped",
+          "kit_out_for_delivery",
+          "kit_return_reminder",
+          "sample_received",
+          "appointment_requested",
+          "appointment_booking_reminder",
+          "appointment_scheduled",
+          "appointment_rescheduled",
+          "appointment_reminder",
+          "appointment_cancelled",
+          "sample_collected",
+          "redraw_required",
+          "results_ready",
+          "order_cancelled",
+          "critical_result_notification",
+          "unknown"
+        ],
+        "title": "OrderCommunicationMessageType",
+        "description": "ℹ️ This enum is non-exhaustive."
+      },
+      "OrderCommunicationStatus": {
+        "type": "string",
+        "enum": [
+          "accepted",
+          "delivered",
+          "failed",
+          "unknown"
+        ],
+        "title": "OrderCommunicationStatus",
+        "description": "ℹ️ This enum is non-exhaustive."
+      },
+      "OrderCommunicationType": {
+        "type": "string",
+        "enum": [
+          "sms",
+          "email"
+        ],
+        "title": "OrderCommunicationType",
+        "description": "ℹ️ This enum is non-exhaustive."
+      },
       "OrderLowLevelStatus": {
         "type": "string",
         "enum": [
@@ -46227,6 +46620,57 @@
           "country"
         ],
         "title": "PatientAddressWithValidation"
+      },
+      "PatientCommunicationChannel": {
+        "type": "string",
+        "enum": [
+          "none",
+          "sms",
+          "email",
+          "both"
+        ],
+        "title": "PatientCommunicationChannel",
+        "description": "ℹ️ This enum is non-exhaustive."
+      },
+      "PatientCommunicationOverride": {
+        "properties": {
+          "order_updates": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PatientCommunicationChannel"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ℹ️ This enum is non-exhaustive."
+          },
+          "reminders": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PatientCommunicationChannel"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ℹ️ This enum is non-exhaustive."
+          },
+          "results": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PatientCommunicationChannel"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ℹ️ This enum is non-exhaustive."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PatientCommunicationOverride"
       },
       "PatientDetailsWithValidation": {
         "properties": {
@@ -50796,6 +51240,18 @@
           "lab": {
             "$ref": "#/components/schemas/MatchReviewLab"
           },
+          "lab_account_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lab Account Id"
+          },
           "markers": {
             "items": {
               "$ref": "#/components/schemas/MatchReviewMarker"
@@ -54387,7 +54843,7 @@
               {
                 "data": [
                   {
-                    "end": "2026-12-15T16:59:23.908598+00:00",
+                    "end": "2026-12-16T13:27:59.666526+00:00",
                     "start": "2023-02-13T14:57:24+00:00",
                     "unit": "min",
                     "value": 42
@@ -55971,7 +56427,7 @@
                   {
                     "diastolic": 75,
                     "systolic": 125,
-                    "timestamp": "2026-12-15T16:54:24+00:00",
+                    "timestamp": "2026-12-16T13:22:59+00:00",
                     "unit": "mmHg"
                   }
                 ],
