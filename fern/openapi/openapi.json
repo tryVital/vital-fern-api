@@ -3,7 +3,7 @@
   "info": {
     "title": "Junction API",
     "description": "https://docs.junction.com/",
-    "version": "0.5.163"
+    "version": "0.5.167"
   },
   "paths": {
     "/v2/link/bulk_op": {
@@ -10695,6 +10695,124 @@
       }
     },
     "/v3/testkit_fulfillment": {
+      "post": {
+        "tags": [
+          "testkit_fulfillment"
+        ],
+        "summary": "Create Testkit Fulfillment",
+        "operationId": "create_testkit_fulfillment_v3_testkit_fulfillment_post",
+        "parameters": [
+          {
+            "name": "X-Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Idempotency-Key"
+            }
+          },
+          {
+            "name": "X-Idempotency-Error",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "const": "no-cache",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Idempotency-Error"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTestkitFulfillmentBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateTestkitFulfillmentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateTestkitFulfillmentErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateTestkitFulfillmentErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateTestkitFulfillmentErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateTestkitFulfillmentErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "x-fern-sdk-group-name": "testkit_fulfillment",
+        "x-fern-sdk-method-name": "create",
+        "x-log-request-body": "0",
+        "x-log-error-details": "0"
+      },
       "get": {
         "tags": [
           "testkit_fulfillment"
@@ -12683,10 +12801,10 @@
                   "$ref": "#/components/schemas/ClientFacingAppointment"
                 },
                 "example": {
-                  "id": "551fc429-0a3f-4e23-94ba-7682ef9ba7e0",
-                  "user_id": "5b2b6547-9452-4a32-af8a-d2fdc33254e0",
-                  "order_id": "7702c8da-f929-46f6-af7a-ba26b26df4e9",
-                  "order_transaction_id": "fee62d43-c266-44a4-85bb-cae28207d2fe",
+                  "id": "76ea9722-ab0a-4b54-87a2-f20142c6fd4c",
+                  "user_id": "033092ab-7166-4ef7-95ad-b4eda669c948",
+                  "order_id": "e112c01c-979a-4e5e-966b-e052f6599995",
+                  "order_transaction_id": "1fccc3a0-a0b6-4df7-a2e7-7fe8428362c1",
                   "address": {
                     "first_line": "123 Main St.",
                     "second_line": "Apt. 208",
@@ -27515,19 +27633,19 @@
           ],
           "external_id": "ext-123",
           "iana_timezone": "America/New_York",
-          "id": "af641b8f-a1a6-478b-9fbb-b203aac8cedc",
+          "id": "fc6e1221-3655-44b5-9082-7a128edb7412",
           "location": {
             "lat": 37.7749295,
             "lng": -122.4194155
           },
-          "order_id": "bcde5fae-1a83-4e90-953a-a8e1db44da14",
-          "order_transaction_id": "bec452e0-897f-4bf9-978a-3738967cb968",
+          "order_id": "7798a57c-5dc1-48d6-9614-b0b17c29de88",
+          "order_transaction_id": "b01badf9-45f7-47a1-8823-503524f2abff",
           "provider": "getlabs",
           "provider_id": "123",
           "start_at": "2022-01-01T00:00:00",
           "status": "confirmed",
           "type": "phlebotomy",
-          "user_id": "eb6f3e7e-86ee-4355-88d2-40abbc6b8c60"
+          "user_id": "62d10754-03f2-4f31-aa9a-2b6636cfb25e"
         }
       },
       "ClientFacingAppointmentCancellationReason": {
@@ -27554,7 +27672,7 @@
         ],
         "title": "ClientFacingAppointmentCancellationReason",
         "example": {
-          "id": "f3129351-9441-4cd5-a78c-09495b8b3754",
+          "id": "db410f78-0102-4043-9db0-ee4382635e74",
           "is_refundable": true,
           "name": "I'm feeling sick"
         }
@@ -27641,9 +27759,9 @@
         "title": "ClientFacingAtHomePhlebotomyOrder",
         "description": "Schema for a at-home-phlebotomy test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "b52cf880-146e-4c76-bf69-58d2c20231d6",
+          "appointment_id": "fa0f4ca6-9fae-426e-8ff4-5961cbe638f3",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "4d045187-c22d-4dd4-bf17-d07812799eba",
+          "id": "a4e3df21-01cd-4eb1-8672-e92a9d133b53",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -27900,7 +28018,7 @@
         "example": {
           "diastolic": 75,
           "systolic": 125,
-          "timestamp": "2026-12-16T13:22:59+00:00",
+          "timestamp": "2026-12-16T16:12:48+00:00",
           "unit": "mmHg"
         }
       },
@@ -29102,12 +29220,12 @@
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
           "interpretation": "normal",
-          "order_id": "e3ec7150-ff04-472b-943e-f3d12736ffa7",
+          "order_id": "30daed89-a175-47a8-91f1-bd652815f45c",
           "sample_id": "123456789",
           "status": "final",
-          "team_id": "bc44cc1b-d9e7-4de1-b299-a383b8b998f8",
+          "team_id": "911cb4f4-8180-428a-b043-29bd348b35dd",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "272bc646-45fc-4f11-b820-a2f35736ca24"
+          "user_id": "5fd00c4a-fa32-4f0d-abc9-270f67577636"
         }
       },
       "ClientFacingDaylightExposureSample": {
@@ -32620,7 +32738,7 @@
         ],
         "title": "ClientFacingMindfulnessMinutesTimeseries",
         "example": {
-          "end": "2026-12-16T13:27:59.666526+00:00",
+          "end": "2026-12-16T16:17:48.245994+00:00",
           "start": "2023-02-13T14:57:24+00:00",
           "unit": "min",
           "value": 42
@@ -32763,7 +32881,7 @@
         "description": "Schema for an on-site collection order in the client facing API.\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "343cc26d-41b9-435f-bbe3-4d4da74c77b9",
+          "id": "50847d1c-a2fd-479f-bf3c-e0940be86ad6",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -33189,8 +33307,8 @@
             }
           ],
           "has_abn": false,
-          "health_insurace_id": "ef01c73c-42b9-4f79-b825-6039e1ecb817",
-          "id": "d327941b-d875-4ac8-b20b-895a7dcb5c5c",
+          "health_insurace_id": "8274e50e-8f00-41d3-ae04-b082b09bc18b",
+          "id": "a9d3f597-a893-4d32-a766-2c9fe52e4f23",
           "lab_test": {
             "description": "Cholesterol test",
             "method": "testkit",
@@ -33243,9 +33361,9 @@
           "requisition_form_url": "https://www.example.com",
           "sample_id": "123456789",
           "status": "collecting_sample",
-          "team_id": "f69565ec-2199-4ffd-964d-7caf948a1e19",
+          "team_id": "bb93b1e0-ca18-43d9-a609-0f7aed1c7c66",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "9e941438-94ae-49f2-b0f7-becdd4c12d6c"
+          "user_id": "947f4828-5449-4a51-93f1-e2430830fa67"
         }
       },
       "ClientFacingOrderCommunication": {
@@ -34403,7 +34521,7 @@
         "title": "ClientFacingShipment",
         "description": "Schema for a Shipment in the client facing API.\n\nTo be used as part of a ClientFacingTestkitOrder.",
         "example": {
-          "id": "cb71b519-9b54-4da8-91c5-312cf18ec8a2",
+          "id": "d9a25f7e-c6df-4616-bf9c-29fb2dd76b02",
           "inbound_courier": "usps",
           "inbound_tracking_number": "<inbound_tracking_number>",
           "inbound_tracking_url": "<inbound_tracking_url>",
@@ -35209,97 +35327,97 @@
           "heartrate": [
             {
               "id": 0,
-              "timestamp": "2026-12-16T13:23:01.776842+00:00",
+              "timestamp": "2026-12-16T16:12:50.367973+00:00",
               "unit": "bpm",
-              "value": 15
+              "value": 49
             },
             {
               "id": 1,
-              "timestamp": "2026-12-16T13:23:31.776859+00:00",
+              "timestamp": "2026-12-16T16:13:20.367992+00:00",
               "unit": "bpm",
-              "value": 42
+              "value": 149
             },
             {
               "id": 2,
-              "timestamp": "2026-12-16T13:24:01.776877+00:00",
+              "timestamp": "2026-12-16T16:13:50.368011+00:00",
               "unit": "bpm",
-              "value": 74
+              "value": 21
             },
             {
               "id": 3,
-              "timestamp": "2026-12-16T13:24:31.776893+00:00",
+              "timestamp": "2026-12-16T16:14:20.368028+00:00",
               "unit": "bpm",
-              "value": 73
+              "value": 177
             },
             {
               "id": 4,
-              "timestamp": "2026-12-16T13:25:01.776908+00:00",
+              "timestamp": "2026-12-16T16:14:50.368044+00:00",
               "unit": "bpm",
-              "value": 115
+              "value": 139
             }
           ],
           "hrv": [
             {
               "id": 0,
-              "timestamp": "2026-12-16T13:23:01.776537+00:00",
+              "timestamp": "2026-12-16T16:12:50.367594+00:00",
               "unit": "rmssd",
-              "value": 34
+              "value": 86
             },
             {
               "id": 1,
-              "timestamp": "2026-12-16T13:23:31.776713+00:00",
-              "unit": "rmssd",
-              "value": 40
-            },
-            {
-              "id": 2,
-              "timestamp": "2026-12-16T13:24:01.776750+00:00",
-              "unit": "rmssd",
-              "value": 55
-            },
-            {
-              "id": 3,
-              "timestamp": "2026-12-16T13:24:31.776781+00:00",
+              "timestamp": "2026-12-16T16:13:20.367853+00:00",
               "unit": "rmssd",
               "value": 23
             },
             {
-              "id": 4,
-              "timestamp": "2026-12-16T13:25:01.776820+00:00",
+              "id": 2,
+              "timestamp": "2026-12-16T16:13:50.367900+00:00",
               "unit": "rmssd",
-              "value": 66
+              "value": 21
+            },
+            {
+              "id": 3,
+              "timestamp": "2026-12-16T16:14:20.367929+00:00",
+              "unit": "rmssd",
+              "value": 82
+            },
+            {
+              "id": 4,
+              "timestamp": "2026-12-16T16:14:50.367951+00:00",
+              "unit": "rmssd",
+              "value": 96
             }
           ],
           "respiratory_rate": [
             {
               "id": 0,
-              "timestamp": "2026-12-16T13:23:01.776924+00:00",
+              "timestamp": "2026-12-16T16:12:50.368061+00:00",
               "unit": "bpm",
-              "value": 17
+              "value": 20
             },
             {
               "id": 1,
-              "timestamp": "2026-12-16T13:23:31.776941+00:00",
+              "timestamp": "2026-12-16T16:13:20.368077+00:00",
+              "unit": "bpm",
+              "value": 23
+            },
+            {
+              "id": 2,
+              "timestamp": "2026-12-16T16:13:50.368093+00:00",
               "unit": "bpm",
               "value": 21
             },
             {
-              "id": 2,
-              "timestamp": "2026-12-16T13:24:01.776957+00:00",
-              "unit": "bpm",
-              "value": 14
-            },
-            {
               "id": 3,
-              "timestamp": "2026-12-16T13:24:31.776972+00:00",
+              "timestamp": "2026-12-16T16:14:20.368110+00:00",
               "unit": "bpm",
-              "value": 26
+              "value": 12
             },
             {
               "id": 4,
-              "timestamp": "2026-12-16T13:25:01.776988+00:00",
+              "timestamp": "2026-12-16T16:14:50.368147+00:00",
               "unit": "bpm",
-              "value": 22
+              "value": 29
             }
           ]
         }
@@ -36692,10 +36810,10 @@
         "description": "Schema for a testkit order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "9eea59c5-8686-4685-9e8d-c6fd374c5ff3",
+          "id": "06ad64c0-f9e0-4ce6-b422-58532dec6b72",
           "shipment": {
             "created_at": "2020-01-01T00:00:00.000Z",
-            "id": "af23f1ee-f303-457f-b1a5-53352d6f0ab2",
+            "id": "222ee042-e505-4d5f-8c8c-995c5b81d489",
             "inbound_courier": "usps",
             "inbound_tracking_number": "<inbound_tracking_number>",
             "inbound_tracking_url": "<inbound_tracking_url>",
@@ -36899,7 +37017,7 @@
           "client_user_id": "ZTEwZjNjMjctOTI2ZS00M2Vm",
           "connected_sources": [
             {
-              "created_on": "2026-12-16T13:22:57+00:00",
+              "created_on": "2026-12-16T16:12:46+00:00",
               "source": {
                 "logo": "logo_url",
                 "name": "Oura",
@@ -36907,16 +37025,16 @@
               }
             }
           ],
-          "created_on": "2026-12-16T13:22:57+00:00",
+          "created_on": "2026-12-16T16:12:46+00:00",
           "fallback_birth_date": {
             "source_slug": "manual",
-            "updated_at": "2026-12-16T13:22:57+00:00",
+            "updated_at": "2026-12-16T16:12:46+00:00",
             "value": "1989-09-12"
           },
           "fallback_time_zone": {
             "id": "Europe/London",
             "source_slug": "manual",
-            "updated_at": "2026-12-16T13:22:57+00:00"
+            "updated_at": "2026-12-16T16:12:46+00:00"
           },
           "team_id": "56bd81c9-6219-4000-a775-ae85526eba18",
           "user_id": "56bd81c9-6219-4000-a775-ae85526eba18"
@@ -37153,9 +37271,9 @@
         "title": "ClientFacingWalkInTestOrder",
         "description": "Schema for a walk-in test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "e35b01d1-e2cc-40c7-89bf-58dbd41854db",
+          "appointment_id": "f81cd56a-733e-4088-9ae5-04031be8c70c",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "5d2f7e9f-5101-4d57-bdad-afdaa11da19c",
+          "id": "a9781b39-bed4-4f81-b83b-f15772212450",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -39561,7 +39679,7 @@
               "third"
             ]
           },
-          "query_id": "e591b435-8b99-4b6c-9eec-7d94d4d7d88c",
+          "query_id": "acb668fa-0be3-4d01-92c1-9908bf8b5541",
           "query_slug": "sleep-analysis-v1"
         }
       },
@@ -40386,6 +40504,170 @@
           "shipping_details"
         ],
         "title": "CreateRegistrableTestkitOrderRequest"
+      },
+      "CreateTestkitFulfillmentBody": {
+        "properties": {
+          "shipping_details": {
+            "$ref": "#/components/schemas/CreateTestkitFulfillmentShippingDetails"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CreateTestkitFulfillmentItemBody"
+            },
+            "type": "array",
+            "maxItems": 1,
+            "minItems": 1,
+            "title": "Items"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "shipping_details",
+          "items"
+        ],
+        "title": "CreateTestkitFulfillmentBody"
+      },
+      "CreateTestkitFulfillmentErrorResponse": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "error_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "order_creation_invalid",
+                  "order_creation_not_found",
+                  "order_creation_conflicted",
+                  "order_creation_unavailable"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Type",
+            "description": "ℹ️ This enum is non-exhaustive."
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "CreateTestkitFulfillmentErrorResponse"
+      },
+      "CreateTestkitFulfillmentItemBody": {
+        "properties": {
+          "lab_test_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Lab Test Id"
+          },
+          "quantity": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "title": "Quantity"
+          },
+          "lab_account_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lab Account Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lab_test_id",
+          "quantity"
+        ],
+        "title": "CreateTestkitFulfillmentItemBody"
+      },
+      "CreateTestkitFulfillmentResponse": {
+        "properties": {
+          "fulfillment": {
+            "$ref": "#/components/schemas/ClientFacingTestkitFulfillment"
+          },
+          "order_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Order Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fulfillment",
+          "order_ids"
+        ],
+        "title": "CreateTestkitFulfillmentResponse"
+      },
+      "CreateTestkitFulfillmentShippingDetails": {
+        "properties": {
+          "receiver_name": {
+            "type": "string",
+            "title": "Receiver Name"
+          },
+          "first_line": {
+            "type": "string",
+            "title": "First Line"
+          },
+          "second_line": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Second Line"
+          },
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "zip": {
+            "type": "string",
+            "pattern": "^\\d{5}(-\\d{4})?$",
+            "title": "Zip"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "phone_number": {
+            "type": "string",
+            "title": "Phone Number"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "receiver_name",
+          "first_line",
+          "city",
+          "state",
+          "zip",
+          "country",
+          "phone_number"
+        ],
+        "title": "CreateTestkitFulfillmentShippingDetails"
       },
       "CreateUnmatchedResultTestBody": {
         "properties": {
@@ -45350,6 +45632,7 @@
           "whoop_v2",
           "my_fitness_pal_v2",
           "ultrahuman",
+          "map_my_fitness",
           "runkeeper",
           "google_health"
         ],
@@ -54843,7 +55126,7 @@
               {
                 "data": [
                   {
-                    "end": "2026-12-16T13:27:59.666526+00:00",
+                    "end": "2026-12-16T16:17:48.245994+00:00",
                     "start": "2023-02-13T14:57:24+00:00",
                     "unit": "min",
                     "value": 42
@@ -56427,7 +56710,7 @@
                   {
                     "diastolic": 75,
                     "systolic": 125,
-                    "timestamp": "2026-12-16T13:22:59+00:00",
+                    "timestamp": "2026-12-16T16:12:48+00:00",
                     "unit": "mmHg"
                   }
                 ],
