@@ -3,7 +3,7 @@
   "info": {
     "title": "Junction API",
     "description": "https://docs.junction.com/",
-    "version": "0.5.167"
+    "version": "0.5.169"
   },
   "paths": {
     "/v2/link/bulk_op": {
@@ -12801,10 +12801,10 @@
                   "$ref": "#/components/schemas/ClientFacingAppointment"
                 },
                 "example": {
-                  "id": "76ea9722-ab0a-4b54-87a2-f20142c6fd4c",
-                  "user_id": "033092ab-7166-4ef7-95ad-b4eda669c948",
-                  "order_id": "e112c01c-979a-4e5e-966b-e052f6599995",
-                  "order_transaction_id": "1fccc3a0-a0b6-4df7-a2e7-7fe8428362c1",
+                  "id": "7db442c8-8795-41cb-b8ee-3d4c5410407f",
+                  "user_id": "563f8d7a-f726-43b5-9cb0-9637b4ba66a9",
+                  "order_id": "f4f793fd-4f27-4308-8628-a5d063640c46",
+                  "order_transaction_id": "231e7227-cbc0-4b53-a6bc-47147b27434b",
                   "address": {
                     "first_line": "123 Main St.",
                     "second_line": "Apt. 208",
@@ -13997,6 +13997,25 @@
               "title": "Allow Stale"
             },
             "description": "Defaults to cached availability when supported, otherwise live availability. Set to false to require fresh availability."
+          },
+          {
+            "name": "order_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Order the slots are for. Pass it for paid checkout orders or when searching to reschedule. A live appointment limits availability to its network; otherwise a paid checkout order's quote limits the eligible networks, since booking refuses sites outside them.",
+              "title": "Order Id"
+            },
+            "description": "Order the slots are for. Pass it for paid checkout orders or when searching to reschedule. A live appointment limits availability to its network; otherwise a paid checkout order's quote limits the eligible networks, since booking refuses sites outside them."
           }
         ],
         "responses": {
@@ -14006,6 +14025,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AppointmentAvailabilitySlots"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The requested lab does not match the order's lab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PSCAppointmentAvailabilityInvalidResponse"
                 }
               }
             }
@@ -27633,19 +27662,19 @@
           ],
           "external_id": "ext-123",
           "iana_timezone": "America/New_York",
-          "id": "fc6e1221-3655-44b5-9082-7a128edb7412",
+          "id": "86636bda-f6a9-4bad-8fb0-b26c43d65eaa",
           "location": {
             "lat": 37.7749295,
             "lng": -122.4194155
           },
-          "order_id": "7798a57c-5dc1-48d6-9614-b0b17c29de88",
-          "order_transaction_id": "b01badf9-45f7-47a1-8823-503524f2abff",
+          "order_id": "5df1fd40-7b45-4bbf-94c5-0885e9137124",
+          "order_transaction_id": "c06406cc-ea93-42c1-bfd8-c6ef2425b80f",
           "provider": "getlabs",
           "provider_id": "123",
           "start_at": "2022-01-01T00:00:00",
           "status": "confirmed",
           "type": "phlebotomy",
-          "user_id": "62d10754-03f2-4f31-aa9a-2b6636cfb25e"
+          "user_id": "d59c72b5-f0a1-4e9d-b51e-39ce6401e56b"
         }
       },
       "ClientFacingAppointmentCancellationReason": {
@@ -27672,7 +27701,7 @@
         ],
         "title": "ClientFacingAppointmentCancellationReason",
         "example": {
-          "id": "db410f78-0102-4043-9db0-ee4382635e74",
+          "id": "c7e2849b-ddb4-448c-8996-61e78fc85104",
           "is_refundable": true,
           "name": "I'm feeling sick"
         }
@@ -27759,9 +27788,9 @@
         "title": "ClientFacingAtHomePhlebotomyOrder",
         "description": "Schema for a at-home-phlebotomy test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "fa0f4ca6-9fae-426e-8ff4-5961cbe638f3",
+          "appointment_id": "ebd5527b-b33a-4f27-ac5e-0180ff779a08",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "a4e3df21-01cd-4eb1-8672-e92a9d133b53",
+          "id": "719cc442-3081-4ea6-b8c9-eea6d2bab5a8",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -28018,7 +28047,7 @@
         "example": {
           "diastolic": 75,
           "systolic": 125,
-          "timestamp": "2026-12-16T16:12:48+00:00",
+          "timestamp": "2026-12-17T10:54:39+00:00",
           "unit": "mmHg"
         }
       },
@@ -29220,12 +29249,12 @@
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
           "interpretation": "normal",
-          "order_id": "30daed89-a175-47a8-91f1-bd652815f45c",
+          "order_id": "528f5c6a-cd71-4425-a6a8-f4a43b5c1978",
           "sample_id": "123456789",
           "status": "final",
-          "team_id": "911cb4f4-8180-428a-b043-29bd348b35dd",
+          "team_id": "4caff5cc-8ed4-4bf5-9edc-4a72f17729c5",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "5fd00c4a-fa32-4f0d-abc9-270f67577636"
+          "user_id": "6226b3ef-9cc2-4dea-8e7d-5c24a114d355"
         }
       },
       "ClientFacingDaylightExposureSample": {
@@ -32738,7 +32767,7 @@
         ],
         "title": "ClientFacingMindfulnessMinutesTimeseries",
         "example": {
-          "end": "2026-12-16T16:17:48.245994+00:00",
+          "end": "2026-12-17T10:59:39.315313+00:00",
           "start": "2023-02-13T14:57:24+00:00",
           "unit": "min",
           "value": 42
@@ -32881,7 +32910,7 @@
         "description": "Schema for an on-site collection order in the client facing API.\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "50847d1c-a2fd-479f-bf3c-e0940be86ad6",
+          "id": "fa3f1073-7cec-43a9-bc7e-ac4420bd26f8",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -33307,8 +33336,8 @@
             }
           ],
           "has_abn": false,
-          "health_insurace_id": "8274e50e-8f00-41d3-ae04-b082b09bc18b",
-          "id": "a9d3f597-a893-4d32-a766-2c9fe52e4f23",
+          "health_insurace_id": "e7e6f34c-684c-4d52-8a03-5dd9b3503641",
+          "id": "61161946-2a60-4cdc-9a29-f607a72e424e",
           "lab_test": {
             "description": "Cholesterol test",
             "method": "testkit",
@@ -33361,9 +33390,9 @@
           "requisition_form_url": "https://www.example.com",
           "sample_id": "123456789",
           "status": "collecting_sample",
-          "team_id": "bb93b1e0-ca18-43d9-a609-0f7aed1c7c66",
+          "team_id": "aa6154f9-1830-4e0b-8f73-fa24c277cd85",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "947f4828-5449-4a51-93f1-e2430830fa67"
+          "user_id": "dffc349b-33bc-4b6b-966e-68f9db4364c2"
         }
       },
       "ClientFacingOrderCommunication": {
@@ -33884,6 +33913,35 @@
           "timestamp": "2023-02-13T14:30:52+00:00",
           "unit": "L/min",
           "value": 450
+        }
+      },
+      "ClientFacingPhlebotomyAppointmentCancellationReason": {
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/PhlebotomyAppointmentCancellationReasonCode",
+            "description": "Stable identifier of the reason. Send it as `cancellation_reason` when cancelling the appointment. ℹ️ This enum is non-exhaustive."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "English display text of the reason."
+          },
+          "is_refundable": {
+            "type": "boolean",
+            "title": "Is Refundable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "is_refundable"
+        ],
+        "title": "ClientFacingPhlebotomyAppointmentCancellationReason",
+        "example": {
+          "code": "scheduled_time_no_longer_works",
+          "is_refundable": true,
+          "name": "Scheduled time no longer works"
         }
       },
       "ClientFacingPhysician": {
@@ -34521,7 +34579,7 @@
         "title": "ClientFacingShipment",
         "description": "Schema for a Shipment in the client facing API.\n\nTo be used as part of a ClientFacingTestkitOrder.",
         "example": {
-          "id": "d9a25f7e-c6df-4616-bf9c-29fb2dd76b02",
+          "id": "8da65594-0d25-494c-9ff6-8c30f9cdf845",
           "inbound_courier": "usps",
           "inbound_tracking_number": "<inbound_tracking_number>",
           "inbound_tracking_url": "<inbound_tracking_url>",
@@ -35327,97 +35385,97 @@
           "heartrate": [
             {
               "id": 0,
-              "timestamp": "2026-12-16T16:12:50.367973+00:00",
+              "timestamp": "2026-12-17T10:54:41.449635+00:00",
               "unit": "bpm",
-              "value": 49
+              "value": 53
             },
             {
               "id": 1,
-              "timestamp": "2026-12-16T16:13:20.367992+00:00",
+              "timestamp": "2026-12-17T10:55:11.449653+00:00",
               "unit": "bpm",
-              "value": 149
+              "value": 158
             },
             {
               "id": 2,
-              "timestamp": "2026-12-16T16:13:50.368011+00:00",
+              "timestamp": "2026-12-17T10:55:41.449671+00:00",
               "unit": "bpm",
-              "value": 21
+              "value": 141
             },
             {
               "id": 3,
-              "timestamp": "2026-12-16T16:14:20.368028+00:00",
+              "timestamp": "2026-12-17T10:56:11.449687+00:00",
               "unit": "bpm",
-              "value": 177
+              "value": 162
             },
             {
               "id": 4,
-              "timestamp": "2026-12-16T16:14:50.368044+00:00",
+              "timestamp": "2026-12-17T10:56:41.449704+00:00",
               "unit": "bpm",
-              "value": 139
+              "value": 86
             }
           ],
           "hrv": [
             {
               "id": 0,
-              "timestamp": "2026-12-16T16:12:50.367594+00:00",
+              "timestamp": "2026-12-17T10:54:41.449337+00:00",
               "unit": "rmssd",
               "value": 86
             },
             {
               "id": 1,
-              "timestamp": "2026-12-16T16:13:20.367853+00:00",
+              "timestamp": "2026-12-17T10:55:11.449523+00:00",
               "unit": "rmssd",
-              "value": 23
+              "value": 9
             },
             {
               "id": 2,
-              "timestamp": "2026-12-16T16:13:50.367900+00:00",
+              "timestamp": "2026-12-17T10:55:41.449563+00:00",
               "unit": "rmssd",
-              "value": 21
+              "value": 87
             },
             {
               "id": 3,
-              "timestamp": "2026-12-16T16:14:20.367929+00:00",
+              "timestamp": "2026-12-17T10:56:11.449593+00:00",
               "unit": "rmssd",
-              "value": 82
+              "value": 66
             },
             {
               "id": 4,
-              "timestamp": "2026-12-16T16:14:50.367951+00:00",
+              "timestamp": "2026-12-17T10:56:41.449614+00:00",
               "unit": "rmssd",
-              "value": 96
+              "value": 95
             }
           ],
           "respiratory_rate": [
             {
               "id": 0,
-              "timestamp": "2026-12-16T16:12:50.368061+00:00",
+              "timestamp": "2026-12-17T10:54:41.449720+00:00",
               "unit": "bpm",
-              "value": 20
+              "value": 15
             },
             {
               "id": 1,
-              "timestamp": "2026-12-16T16:13:20.368077+00:00",
+              "timestamp": "2026-12-17T10:55:11.449737+00:00",
               "unit": "bpm",
-              "value": 23
+              "value": 17
             },
             {
               "id": 2,
-              "timestamp": "2026-12-16T16:13:50.368093+00:00",
+              "timestamp": "2026-12-17T10:55:41.449767+00:00",
               "unit": "bpm",
-              "value": 21
+              "value": 17
             },
             {
               "id": 3,
-              "timestamp": "2026-12-16T16:14:20.368110+00:00",
+              "timestamp": "2026-12-17T10:56:11.449796+00:00",
               "unit": "bpm",
-              "value": 12
+              "value": 27
             },
             {
               "id": 4,
-              "timestamp": "2026-12-16T16:14:50.368147+00:00",
+              "timestamp": "2026-12-17T10:56:41.449814+00:00",
               "unit": "bpm",
-              "value": 29
+              "value": 23
             }
           ]
         }
@@ -36810,10 +36868,10 @@
         "description": "Schema for a testkit order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "06ad64c0-f9e0-4ce6-b422-58532dec6b72",
+          "id": "78b61ea8-f7b5-4f81-bf56-6f676a6d5f98",
           "shipment": {
             "created_at": "2020-01-01T00:00:00.000Z",
-            "id": "222ee042-e505-4d5f-8c8c-995c5b81d489",
+            "id": "4e292d48-6715-46ec-b973-52bf48533350",
             "inbound_courier": "usps",
             "inbound_tracking_number": "<inbound_tracking_number>",
             "inbound_tracking_url": "<inbound_tracking_url>",
@@ -37017,7 +37075,7 @@
           "client_user_id": "ZTEwZjNjMjctOTI2ZS00M2Vm",
           "connected_sources": [
             {
-              "created_on": "2026-12-16T16:12:46+00:00",
+              "created_on": "2026-12-17T10:54:37+00:00",
               "source": {
                 "logo": "logo_url",
                 "name": "Oura",
@@ -37025,16 +37083,16 @@
               }
             }
           ],
-          "created_on": "2026-12-16T16:12:46+00:00",
+          "created_on": "2026-12-17T10:54:37+00:00",
           "fallback_birth_date": {
             "source_slug": "manual",
-            "updated_at": "2026-12-16T16:12:46+00:00",
+            "updated_at": "2026-12-17T10:54:37+00:00",
             "value": "1989-09-12"
           },
           "fallback_time_zone": {
             "id": "Europe/London",
             "source_slug": "manual",
-            "updated_at": "2026-12-16T16:12:46+00:00"
+            "updated_at": "2026-12-17T10:54:37+00:00"
           },
           "team_id": "56bd81c9-6219-4000-a775-ae85526eba18",
           "user_id": "56bd81c9-6219-4000-a775-ae85526eba18"
@@ -37271,9 +37329,9 @@
         "title": "ClientFacingWalkInTestOrder",
         "description": "Schema for a walk-in test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "f81cd56a-733e-4088-9ae5-04031be8c70c",
+          "appointment_id": "0176dede-da4b-4d97-bfcc-f2419aed2b20",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "a9781b39-bed4-4f81-b83b-f15772212450",
+          "id": "68d761ea-c214-47b9-9c1b-8c1f82173d8b",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -39679,7 +39737,7 @@
               "third"
             ]
           },
-          "query_id": "acb668fa-0be3-4d01-92c1-9908bf8b5541",
+          "query_id": "e542f4e5-035b-447c-a69f-5ece4b2a7601",
           "query_slug": "sleep-analysis-v1"
         }
       },
@@ -41826,7 +41884,7 @@
       },
       "GetOrderPhlebotomyAppointmentCancellationReasonsResponse": {
         "items": {
-          "$ref": "#/components/schemas/ClientFacingAppointmentCancellationReason"
+          "$ref": "#/components/schemas/ClientFacingPhlebotomyAppointmentCancellationReason"
         },
         "type": "array",
         "title": "GetOrderPhlebotomyAppointmentCancellationReasonsResponse",
@@ -46335,6 +46393,32 @@
         ],
         "title": "OvulationTestEntry"
       },
+      "PSCAppointmentAvailabilityInvalidResponse": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "example": "The requested lab does not match the order's lab."
+          },
+          "error_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "appointment_lab_incompatible"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "PSCAppointmentAvailabilityInvalidResponse"
+      },
       "PSCAppointmentAvailabilityNotFoundResponse": {
         "properties": {
           "detail": {
@@ -47374,6 +47458,23 @@
           "detail"
         ],
         "title": "PhlebotomyAppointmentAvailabilityInvalidResponse"
+      },
+      "PhlebotomyAppointmentCancellationReasonCode": {
+        "type": "string",
+        "enum": [
+          "did_not_fast",
+          "do_not_trust_company",
+          "no_longer_interested",
+          "provider_asked_to_cancel",
+          "scheduled_for_wrong_patient",
+          "scheduled_time_no_longer_works",
+          "unable_to_get_lab_order",
+          "wanted_in_person_appointment",
+          "went_to_lab",
+          "other"
+        ],
+        "title": "PhlebotomyAppointmentCancellationReasonCode",
+        "description": "ℹ️ This enum is non-exhaustive."
       },
       "PhlebotomyAreaInfo": {
         "properties": {
@@ -53242,10 +53343,30 @@
       },
       "api__api_v1__endpoints__vital_api__lab_testing__orders__helpers__AppointmentCancelRequest": {
         "properties": {
+          "cancellation_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PhlebotomyAppointmentCancellationReasonCode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why the appointment is being cancelled: a `code` from the order's cancellation reasons. Unrelated to the `cancellation_reason` of a cancelled appointment event, which has its own values. ℹ️ This enum is non-exhaustive."
+          },
           "cancellation_reason_id": {
-            "type": "string",
-            "format": "uuid4",
-            "title": "Cancellation Reason Id"
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid4"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cancellation Reason Id",
+            "description": "Deprecated. Use `cancellation_reason` instead. Mutually exclusive with `cancellation_reason`.",
+            "deprecated": true
           },
           "notes": {
             "anyOf": [
@@ -53260,9 +53381,6 @@
           }
         },
         "type": "object",
-        "required": [
-          "cancellation_reason_id"
-        ],
         "title": "AppointmentCancelRequest"
       },
       "vital_core__clients__lab_test__getlabs__schema__AppointmentCancelRequest": {
@@ -55126,7 +55244,7 @@
               {
                 "data": [
                   {
-                    "end": "2026-12-16T16:17:48.245994+00:00",
+                    "end": "2026-12-17T10:59:39.315313+00:00",
                     "start": "2023-02-13T14:57:24+00:00",
                     "unit": "min",
                     "value": 42
@@ -56710,7 +56828,7 @@
                   {
                     "diastolic": 75,
                     "systolic": 125,
-                    "timestamp": "2026-12-16T16:12:48+00:00",
+                    "timestamp": "2026-12-17T10:54:39+00:00",
                     "unit": "mmHg"
                   }
                 ],
