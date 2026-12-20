@@ -3,7 +3,7 @@
   "info": {
     "title": "Junction API",
     "description": "https://docs.junction.com/",
-    "version": "0.5.180"
+    "version": "0.5.186"
   },
   "paths": {
     "/v2/link/bulk_op": {
@@ -12801,10 +12801,10 @@
                   "$ref": "#/components/schemas/ClientFacingAppointment"
                 },
                 "example": {
-                  "id": "095336b1-e21b-4f11-9936-0e8233ff9c86",
-                  "user_id": "0300453c-a3e1-4c8e-83e5-33bb71edeb9e",
-                  "order_id": "3aaae603-92f1-43c4-b854-1e9b30376451",
-                  "order_transaction_id": "ab7eefdd-948b-4ff0-8fc1-a76aa27b04e0",
+                  "id": "2c8f6e94-7a1d-4d35-b0e9-8f4a6c2d1b57",
+                  "user_id": "1449752e-0d8a-40e0-9206-91ab099b2537",
+                  "order_id": "6f0c2d31-9b7a-4e58-8c14-2a5d7e9b3f10",
+                  "order_transaction_id": "b41e7a52-3c9d-4f06-9a81-5d2c8e7f6a43",
                   "address": {
                     "first_line": "123 Main St.",
                     "second_line": "Apt. 208",
@@ -27046,6 +27046,27 @@
         "title": "CheckoutAppointmentHoldStatus",
         "description": "Public view of the checkout's PSC appointment hold. `None` on the\nsnapshot means no appointment was requested. `held` covers both a live\nvendor hold and the attached appointment (`appointment_id` set); `failed`\ncovers every way the hold ended without one (slot gone, PSC unreachable,\nreleased on expiry, cancellation, or operator request). ℹ️ This enum is non-exhaustive."
       },
+      "CheckoutOrderSetSingleLabTestRequest": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "single_lab_test",
+            "title": "Type"
+          },
+          "lab_test_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Lab Test Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "lab_test_id"
+        ],
+        "title": "CheckoutOrderSetSingleLabTestRequest"
+      },
       "CheckoutPatientExperience": {
         "type": "string",
         "enum": [
@@ -27094,7 +27115,30 @@
             ]
           },
           "order_set": {
-            "$ref": "#/components/schemas/OrderSetRequest"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CheckoutSingleLabTestOrderSet"
+              }
+            ],
+            "title": "Order Set",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "single_lab_test": "#/components/schemas/CheckoutSingleLabTestOrderSet"
+              }
+            }
+          },
+          "lab_account_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lab Account Id"
           },
           "variants": {
             "items": {
@@ -27122,6 +27166,7 @@
           "created_at",
           "expires_at",
           "order_set",
+          "lab_account_id",
           "variants",
           "payout_tier"
         ],
@@ -27529,6 +27574,44 @@
         ],
         "title": "CheckoutSessionStatus",
         "description": "ℹ️ This enum is non-exhaustive."
+      },
+      "CheckoutSingleLabTestOrderSet": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "single_lab_test",
+            "title": "Type"
+          },
+          "lab_test_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Lab Test Id"
+          },
+          "lab_test_version": {
+            "type": "integer",
+            "title": "Lab Test Version"
+          },
+          "lab_test_template_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lab Test Template Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "lab_test_id",
+          "lab_test_version",
+          "lab_test_template_id"
+        ],
+        "title": "CheckoutSingleLabTestOrderSet"
       },
       "ChronotypeValueMacroExpr": {
         "properties": {
@@ -28228,19 +28311,19 @@
           ],
           "external_id": "ext-123",
           "iana_timezone": "America/New_York",
-          "id": "fa77f80e-1b3a-41b2-8be7-01b988babee2",
+          "id": "2c8f6e94-7a1d-4d35-b0e9-8f4a6c2d1b57",
           "location": {
             "lat": 37.7749295,
             "lng": -122.4194155
           },
-          "order_id": "143fb898-d99c-49f3-9c4f-4ef06467e9ab",
-          "order_transaction_id": "28a574d2-e3a7-4161-904e-8b2f8e0ae7d7",
+          "order_id": "6f0c2d31-9b7a-4e58-8c14-2a5d7e9b3f10",
+          "order_transaction_id": "b41e7a52-3c9d-4f06-9a81-5d2c8e7f6a43",
           "provider": "getlabs",
           "provider_id": "123",
           "start_at": "2022-01-01T00:00:00",
           "status": "confirmed",
           "type": "phlebotomy",
-          "user_id": "7a1b35e3-bd45-4b7b-932b-77b7a2453c36"
+          "user_id": "1449752e-0d8a-40e0-9206-91ab099b2537"
         }
       },
       "ClientFacingAppointmentCancellationReason": {
@@ -28267,7 +28350,7 @@
         ],
         "title": "ClientFacingAppointmentCancellationReason",
         "example": {
-          "id": "45f72d4f-951b-4cb6-8b52-1050c62b12b2",
+          "id": "7e5b1d83-2f6a-4c90-9d47-3b8e0a6f5c12",
           "is_refundable": true,
           "name": "I'm feeling sick"
         }
@@ -28410,9 +28493,9 @@
         "title": "ClientFacingAtHomePhlebotomyOrder",
         "description": "Schema for a at-home-phlebotomy test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "6ad3f7fe-c0e5-4b6b-ac51-817d51afd283",
+          "appointment_id": "2c8f6e94-7a1d-4d35-b0e9-8f4a6c2d1b57",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "d0f8e67f-2cf7-4298-a8a1-940e1de6316f",
+          "id": "d93a5c17-4e2b-4b8f-a6d0-1c7f3e9b5a28",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -28669,7 +28752,7 @@
         "example": {
           "diastolic": 75,
           "systolic": 125,
-          "timestamp": "2026-12-18T18:44:46+00:00",
+          "timestamp": "2023-02-27T20:31:24+00:00",
           "unit": "mmHg"
         }
       },
@@ -29871,12 +29954,12 @@
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
           "interpretation": "normal",
-          "order_id": "ec5fbee7-0be2-4731-af6f-490cc3bcc13c",
+          "order_id": "6f0c2d31-9b7a-4e58-8c14-2a5d7e9b3f10",
           "sample_id": "123456789",
           "status": "final",
-          "team_id": "7e01e830-e3fb-4f71-84b9-3688565e8d22",
+          "team_id": "56bd81c9-6219-4000-a775-ae85526eba18",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "f7e9540a-26f1-4159-acd7-c0f399181061"
+          "user_id": "1449752e-0d8a-40e0-9206-91ab099b2537"
         }
       },
       "ClientFacingDaylightExposureSample": {
@@ -33389,7 +33472,7 @@
         ],
         "title": "ClientFacingMindfulnessMinutesTimeseries",
         "example": {
-          "end": "2026-12-18T18:49:46.302083+00:00",
+          "end": "2023-02-13T15:02:24+00:00",
           "start": "2023-02-13T14:57:24+00:00",
           "unit": "min",
           "value": 42
@@ -33532,7 +33615,7 @@
         "description": "Schema for an on-site collection order in the client facing API.\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "86e01ddb-e622-4fbb-8d4f-c2a7dc970250",
+          "id": "d93a5c17-4e2b-4b8f-a6d0-1c7f3e9b5a28",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -33958,8 +34041,8 @@
             }
           ],
           "has_abn": false,
-          "health_insurance_id": "700f1603-a58b-4c58-bc66-71242412005f",
-          "id": "bd10602b-cc01-4889-a061-59cca63af518",
+          "health_insurance_id": "53c9e8b2-6d4f-4e17-8a03-7f1b5d9c2e64",
+          "id": "6f0c2d31-9b7a-4e58-8c14-2a5d7e9b3f10",
           "lab_test": {
             "description": "Cholesterol test",
             "id": "a655f0e4-6405-4a1d-80b7-66f06c2108a7",
@@ -34043,9 +34126,9 @@
             "zip": "91189"
           },
           "status": "collecting_sample",
-          "team_id": "137e953a-4447-480f-82d8-b0ed11c0d566",
+          "team_id": "56bd81c9-6219-4000-a775-ae85526eba18",
           "updated_at": "2020-01-01T00:00:00Z",
-          "user_id": "4ee9dd9b-30b6-4350-834c-37123309846e"
+          "user_id": "1449752e-0d8a-40e0-9206-91ab099b2537"
         }
       },
       "ClientFacingOrderChanged": {
@@ -35243,7 +35326,7 @@
         "title": "ClientFacingShipment",
         "description": "Schema for a Shipment in the client facing API.\n\nTo be used as part of a ClientFacingTestkitOrder.",
         "example": {
-          "id": "f64e1686-1102-42ec-ae66-7d939bdf0a5d",
+          "id": "a17d4f60-8b3e-4a29-b5c6-9e2f7d1a4c85",
           "inbound_courier": "usps",
           "inbound_tracking_number": "<inbound_tracking_number>",
           "inbound_tracking_url": "<inbound_tracking_url>",
@@ -36049,97 +36132,97 @@
           "heartrate": [
             {
               "id": 0,
-              "timestamp": "2026-12-18T18:44:49.125822+00:00",
+              "timestamp": "2023-02-27T12:31:24+00:00",
               "unit": "bpm",
-              "value": 154
+              "value": 55
             },
             {
               "id": 1,
-              "timestamp": "2026-12-18T18:45:19.125841+00:00",
+              "timestamp": "2023-02-27T12:31:54+00:00",
               "unit": "bpm",
-              "value": 106
+              "value": 56
             },
             {
               "id": 2,
-              "timestamp": "2026-12-18T18:45:49.125859+00:00",
+              "timestamp": "2023-02-27T12:32:24+00:00",
+              "unit": "bpm",
+              "value": 57
+            },
+            {
+              "id": 3,
+              "timestamp": "2023-02-27T12:32:54+00:00",
               "unit": "bpm",
               "value": 58
             },
             {
-              "id": 3,
-              "timestamp": "2026-12-18T18:46:19.125891+00:00",
-              "unit": "bpm",
-              "value": 85
-            },
-            {
               "id": 4,
-              "timestamp": "2026-12-18T18:46:49.125907+00:00",
+              "timestamp": "2023-02-27T12:33:24+00:00",
               "unit": "bpm",
-              "value": 180
+              "value": 59
             }
           ],
           "hrv": [
             {
               "id": 0,
-              "timestamp": "2026-12-18T18:44:49.125516+00:00",
+              "timestamp": "2023-02-27T12:31:24+00:00",
               "unit": "rmssd",
-              "value": 88
+              "value": 60
             },
             {
               "id": 1,
-              "timestamp": "2026-12-18T18:45:19.125703+00:00",
+              "timestamp": "2023-02-27T12:31:54+00:00",
               "unit": "rmssd",
-              "value": 29
+              "value": 61
             },
             {
               "id": 2,
-              "timestamp": "2026-12-18T18:45:49.125746+00:00",
+              "timestamp": "2023-02-27T12:32:24+00:00",
               "unit": "rmssd",
-              "value": 38
+              "value": 62
             },
             {
               "id": 3,
-              "timestamp": "2026-12-18T18:46:19.125778+00:00",
+              "timestamp": "2023-02-27T12:32:54+00:00",
               "unit": "rmssd",
-              "value": 39
+              "value": 63
             },
             {
               "id": 4,
-              "timestamp": "2026-12-18T18:46:49.125800+00:00",
+              "timestamp": "2023-02-27T12:33:24+00:00",
               "unit": "rmssd",
-              "value": 76
+              "value": 64
             }
           ],
           "respiratory_rate": [
             {
               "id": 0,
-              "timestamp": "2026-12-18T18:44:49.125926+00:00",
+              "timestamp": "2023-02-27T12:31:24+00:00",
+              "unit": "bpm",
+              "value": 14
+            },
+            {
+              "id": 1,
+              "timestamp": "2023-02-27T12:31:54+00:00",
+              "unit": "bpm",
+              "value": 15
+            },
+            {
+              "id": 2,
+              "timestamp": "2023-02-27T12:32:24+00:00",
               "unit": "bpm",
               "value": 16
             },
             {
-              "id": 1,
-              "timestamp": "2026-12-18T18:45:19.125944+00:00",
-              "unit": "bpm",
-              "value": 11
-            },
-            {
-              "id": 2,
-              "timestamp": "2026-12-18T18:45:49.125960+00:00",
-              "unit": "bpm",
-              "value": 11
-            },
-            {
               "id": 3,
-              "timestamp": "2026-12-18T18:46:19.126002+00:00",
+              "timestamp": "2023-02-27T12:32:54+00:00",
               "unit": "bpm",
-              "value": 22
+              "value": 17
             },
             {
               "id": 4,
-              "timestamp": "2026-12-18T18:46:49.126017+00:00",
+              "timestamp": "2023-02-27T12:33:24+00:00",
               "unit": "bpm",
-              "value": 15
+              "value": 18
             }
           ]
         }
@@ -37532,10 +37615,10 @@
         "description": "Schema for a testkit order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "14e533d8-ec93-4b30-b4ed-682904bf676a",
+          "id": "d93a5c17-4e2b-4b8f-a6d0-1c7f3e9b5a28",
           "shipment": {
             "created_at": "2020-01-01T00:00:00.000Z",
-            "id": "d24d029d-0467-4738-8b06-b0f840ee49ab",
+            "id": "a17d4f60-8b3e-4a29-b5c6-9e2f7d1a4c85",
             "inbound_courier": "usps",
             "inbound_tracking_number": "<inbound_tracking_number>",
             "inbound_tracking_url": "<inbound_tracking_url>",
@@ -37782,7 +37865,7 @@
           "client_user_id": "ZTEwZjNjMjctOTI2ZS00M2Vm",
           "connected_sources": [
             {
-              "created_on": "2026-12-18T18:44:42+00:00",
+              "created_on": "2023-02-27T20:31:24+00:00",
               "source": {
                 "logo": "logo_url",
                 "name": "Oura",
@@ -37790,16 +37873,16 @@
               }
             }
           ],
-          "created_on": "2026-12-18T18:44:42+00:00",
+          "created_on": "2023-02-27T20:31:24+00:00",
           "fallback_birth_date": {
             "source_slug": "manual",
-            "updated_at": "2026-12-18T18:44:42+00:00",
+            "updated_at": "2023-02-28T01:22:38+00:00",
             "value": "1989-09-12"
           },
           "fallback_time_zone": {
             "id": "Europe/London",
             "source_slug": "manual",
-            "updated_at": "2026-12-18T18:44:42+00:00"
+            "updated_at": "2023-02-28T01:22:38+00:00"
           },
           "team_id": "56bd81c9-6219-4000-a775-ae85526eba18",
           "user_id": "56bd81c9-6219-4000-a775-ae85526eba18"
@@ -38036,9 +38119,9 @@
         "title": "ClientFacingWalkInTestOrder",
         "description": "Schema for a walk-in test order in the client facing API.\n\nTo be used as part of a ClientFacingOrder.",
         "example": {
-          "appointment_id": "8f9d6ee4-268c-4841-9a48-c64bbe9f5f1b",
+          "appointment_id": "2c8f6e94-7a1d-4d35-b0e9-8f4a6c2d1b57",
           "created_at": "2020-01-01T00:00:00Z",
-          "id": "fa4355de-16f8-472f-9e4f-147a06783cd7",
+          "id": "d93a5c17-4e2b-4b8f-a6d0-1c7f3e9b5a28",
           "updated_at": "2020-01-01T00:00:00Z"
         }
       },
@@ -40444,7 +40527,7 @@
               "third"
             ]
           },
-          "query_id": "4dc4a456-6351-4929-95a0-4eca299bf0d8",
+          "query_id": "e86a2b49-1c5d-4f73-a92e-4d0c6b8f3a71",
           "query_slug": "sleep-analysis-v1"
         }
       },
@@ -40731,7 +40814,30 @@
       "CreateCheckoutQuoteBody": {
         "properties": {
           "order_set": {
-            "$ref": "#/components/schemas/OrderSetRequest"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CheckoutOrderSetSingleLabTestRequest"
+              }
+            ],
+            "title": "Order Set",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "single_lab_test": "#/components/schemas/CheckoutOrderSetSingleLabTestRequest"
+              }
+            }
+          },
+          "lab_account_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lab Account Id"
           },
           "modality": {
             "$ref": "#/components/schemas/LabTestCollectionMethod",
@@ -56160,7 +56266,7 @@
               {
                 "data": [
                   {
-                    "end": "2026-12-18T18:49:46.302083+00:00",
+                    "end": "2023-02-13T15:02:24+00:00",
                     "start": "2023-02-13T14:57:24+00:00",
                     "unit": "min",
                     "value": 42
@@ -57744,7 +57850,7 @@
                   {
                     "diastolic": 75,
                     "systolic": 125,
-                    "timestamp": "2026-12-18T18:44:46+00:00",
+                    "timestamp": "2023-02-27T20:31:24+00:00",
                     "unit": "mmHg"
                   }
                 ],
