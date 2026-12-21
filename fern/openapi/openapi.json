@@ -3,7 +3,7 @@
   "info": {
     "title": "Junction API",
     "description": "https://docs.junction.com/",
-    "version": "0.5.186"
+    "version": "0.5.191"
   },
   "paths": {
     "/v2/link/bulk_op": {
@@ -12051,10 +12051,28 @@
                   "type": "null"
                 }
               ],
-              "description": "Search by order id, user id, patient name, shipping dob, or shipping recipient name.",
+              "description": "Search by order id, user id, exact sample id (case-insensitive), patient name, shipping dob, or shipping recipient name.",
               "title": "Search Input"
             },
-            "description": "Search by order id, user id, patient name, shipping dob, or shipping recipient name."
+            "description": "Search by order id, user id, exact sample id (case-insensitive), patient name, shipping dob, or shipping recipient name."
+          },
+          {
+            "name": "sample_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Exact, case-insensitive sample ID.",
+              "title": "Sample Id"
+            },
+            "description": "Exact, case-insensitive sample ID."
           },
           {
             "name": "start_date",
