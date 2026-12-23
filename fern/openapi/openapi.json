@@ -3,7 +3,7 @@
   "info": {
     "title": "Junction API",
     "description": "https://docs.junction.com/",
-    "version": "0.5.194"
+    "version": "0.5.202"
   },
   "paths": {
     "/v2/link/bulk_op": {
@@ -16771,48 +16771,6 @@
         "x-fern-sdk-group-name": "checkout",
         "x-fern-sdk-method-name": "list_addenda",
         "x-fern-availability": "beta"
-      },
-      "post": {
-        "tags": [
-          "checkout"
-        ],
-        "summary": "Create Addendum",
-        "operationId": "create_addendum_checkout_v1_addendum_post",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateCheckoutAddendumBody"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CheckoutAddendum"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "x-fern-sdk-group-name": "checkout",
-        "x-fern-sdk-method-name": "create_addendum",
-        "x-fern-availability": "beta"
       }
     },
     "/checkout/v1/addendum/{addendum_id}": {
@@ -16858,152 +16816,6 @@
         },
         "x-fern-sdk-group-name": "checkout",
         "x-fern-sdk-method-name": "get_addendum",
-        "x-fern-availability": "beta"
-      },
-      "patch": {
-        "tags": [
-          "checkout"
-        ],
-        "summary": "Update Addendum",
-        "operationId": "update_addendum_checkout_v1_addendum__addendum_id__patch",
-        "parameters": [
-          {
-            "name": "addendum_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Addendum Id"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCheckoutAddendumBody"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CheckoutAddendum"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "x-fern-sdk-group-name": "checkout",
-        "x-fern-sdk-method-name": "update_addendum",
-        "x-fern-availability": "beta"
-      }
-    },
-    "/checkout/v1/addendum/{addendum_id}/submit": {
-      "post": {
-        "tags": [
-          "checkout"
-        ],
-        "summary": "Submit Addendum",
-        "operationId": "submit_addendum_checkout_v1_addendum__addendum_id__submit_post",
-        "parameters": [
-          {
-            "name": "addendum_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Addendum Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CheckoutAddendum"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "x-fern-sdk-group-name": "checkout",
-        "x-fern-sdk-method-name": "submit_addendum",
-        "x-fern-availability": "beta"
-      }
-    },
-    "/checkout/v1/addendum/{addendum_id}/archive": {
-      "post": {
-        "tags": [
-          "checkout"
-        ],
-        "summary": "Archive Addendum",
-        "operationId": "archive_addendum_checkout_v1_addendum__addendum_id__archive_post",
-        "parameters": [
-          {
-            "name": "addendum_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Addendum Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CheckoutAddendum"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "x-fern-sdk-group-name": "checkout",
-        "x-fern-sdk-method-name": "archive_addendum",
         "x-fern-availability": "beta"
       }
     },
@@ -26904,33 +26716,18 @@
           "created_at": {
             "type": "string",
             "format": "date-time",
-            "title": "Created At",
-            "examples": [
-              "2021-01-01T00:00:00Z",
-              "2021-01-01T00:00:00+00:00",
-              "2021-01-01T00:00:00"
-            ]
+            "title": "Created At"
           },
           "updated_at": {
             "type": "string",
             "format": "date-time",
-            "title": "Updated At",
-            "examples": [
-              "2021-01-01T00:00:00Z",
-              "2021-01-01T00:00:00+00:00",
-              "2021-01-01T00:00:00"
-            ]
+            "title": "Updated At"
           },
           "approved_at": {
             "anyOf": [
               {
                 "type": "string",
-                "format": "date-time",
-                "examples": [
-                  "2021-01-01T00:00:00Z",
-                  "2021-01-01T00:00:00+00:00",
-                  "2021-01-01T00:00:00"
-                ]
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -27452,6 +27249,20 @@
               }
             ],
             "description": "Payment handoff returned by authenticated endpoints only while unpaid. Null in row snapshots and webhooks."
+          },
+          "line_items": {
+            "items": {
+              "$ref": "#/components/schemas/CheckoutQuoteLineItem"
+            },
+            "type": "array",
+            "title": "Line Items",
+            "description": "The quote's lines in display order, adding up to the amount before tax."
+          },
+          "tax_amount_minor": {
+            "type": "integer",
+            "minimum": 0,
+            "title": "Tax Amount Minor",
+            "description": "Sales tax charged on top of `line_items`, in cents."
           }
         },
         "type": "object",
@@ -27462,7 +27273,9 @@
           "order_id",
           "order_transaction_id",
           "appointment_hold_status",
-          "appointment_id"
+          "appointment_id",
+          "line_items",
+          "tax_amount_minor"
         ],
         "title": "CheckoutSession",
         "description": "A checkout session collects payment authorization for a quote.\nCapture and order fulfillment are separate operations. The endpoints return this object, and\n`checkout.session.*` webhooks carry it as `data`."
@@ -40800,35 +40613,6 @@
         ],
         "title": "ConvertCompendiumResponse"
       },
-      "CreateCheckoutAddendumBody": {
-        "properties": {
-          "description": {
-            "type": "string",
-            "title": "Description"
-          },
-          "currency": {
-            "type": "string",
-            "const": "USD",
-            "title": "Currency"
-          },
-          "line_items": {
-            "items": {
-              "$ref": "#/components/schemas/CheckoutAddendumLineItem"
-            },
-            "type": "array",
-            "minItems": 1,
-            "title": "Line Items"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "description",
-          "currency",
-          "line_items"
-        ],
-        "title": "CreateCheckoutAddendumBody"
-      },
       "CreateCheckoutQuoteBody": {
         "properties": {
           "order_set": {
@@ -53158,30 +52942,6 @@
           "unspecified"
         ],
         "title": "UnspecifiedPricing"
-      },
-      "UpdateCheckoutAddendumBody": {
-        "properties": {
-          "description": {
-            "type": "string",
-            "title": "Description"
-          },
-          "currency": {
-            "type": "string",
-            "const": "USD",
-            "title": "Currency"
-          },
-          "line_items": {
-            "items": {
-              "$ref": "#/components/schemas/CheckoutAddendumLineItem"
-            },
-            "type": "array",
-            "minItems": 1,
-            "title": "Line Items"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "title": "UpdateCheckoutAddendumBody"
       },
       "UpdateLabTestRequest": {
         "properties": {
