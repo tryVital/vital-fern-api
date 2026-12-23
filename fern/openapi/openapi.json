@@ -3,7 +3,7 @@
   "info": {
     "title": "Junction API",
     "description": "https://docs.junction.com/",
-    "version": "0.5.202"
+    "version": "0.5.209"
   },
   "paths": {
     "/v2/link/bulk_op": {
@@ -28058,6 +28058,17 @@
           "can_reschedule": {
             "type": "boolean",
             "title": "Can Reschedule"
+          },
+          "requires_booked_address": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requires Booked Address"
           },
           "appointment_notes": {
             "anyOf": [
